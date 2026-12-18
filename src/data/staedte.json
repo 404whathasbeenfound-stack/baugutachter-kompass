@@ -1,0 +1,142 @@
+[
+  {
+    "slug": "berlin",
+    "name": "Berlin",
+    "bundesland": "Berlin",
+    "plz": "10115–14199",
+    "plzHinweis": "Postleitzahlen im Berliner Stadtgebiet (Orientierung)",
+    "kurz": "Gründerzeit-Altbauten, Nachkriegsbauten und viele Neubau-Eigentumswohnungen.",
+    "intro": "Berlin verbindet einen großen Bestand an Gründerzeit- und Altbauten mit Nachkriegsbauten, Plattenbauten und zahlreichen Neubau-Wohnanlagen. Wer hier eine Eigentumswohnung oder ein Haus kauft, eine Neubauwohnung abnimmt oder Feuchtigkeit im Keller eines Altbaus klären möchte, findet je nach Anlass unterschiedliche Schwerpunkte bei Baugutachtern und Bausachverständigen.",
+    "bestand": [
+      {
+        "titel": "Gründerzeit- und Altbauten",
+        "text": "Typische Fragen betreffen Holzbalkendecken, Kellerfeuchte, Fassaden und nachträgliche Umbauten. Eine Sichtprüfung vor dem Kauf kann helfen, Sanierungsbedarf früh zu erkennen."
+      },
+      {
+        "titel": "Nachkriegs- und Plattenbauten",
+        "text": "Bei Wohnungen in Beständen der Nachkriegszeit lohnt ein Blick auf Fenster, Leitungen, Balkone und bereits erfolgte Modernisierungen – auch in die Teilungserklärung und Protokolle der Eigentümergemeinschaft."
+      },
+      {
+        "titel": "Neubau-Eigentumswohnungen",
+        "text": "Bei Neubauten stehen Abnahme, Mängelaufnahme und die Frage im Vordergrund, ob vertraglich vereinbarte Leistungen vollständig und fachgerecht erbracht wurden."
+      }
+    ],
+    "ratgeber": [
+      "baugutachter-berlin-brandenburg-auswahlhilfe",
+      "was-kostet-ein-baugutachter-beim-hauskauf",
+      "neubau-abnahme-mit-baugutachter"
+    ]
+  },
+  {
+    "slug": "muenchen",
+    "name": "München",
+    "bundesland": "Bayern",
+    "plz": "80331–81929",
+    "plzHinweis": "Postleitzahlen im Münchner Stadtgebiet (Orientierung)",
+    "kurz": "Dichte Bebauung, Altbauquartiere, Nachkriegssiedlungen und Neubau im Umland.",
+    "intro": "In München treffen Altbauquartiere, Siedlungen der Nachkriegszeit und laufende Neubauprojekte aufeinander. Häufige Anlässe für einen Bausachverständigen sind die Begleitung beim Kauf einer Eigentumswohnung oder eines Reihenhauses, die Abnahme von Neubauten sowie die Klärung von Feuchte- und Schimmelschäden.",
+    "bestand": [
+      {
+        "titel": "Altbauquartiere",
+        "text": "Bei Altbauten sind Zustand von Dach, Fassade, Fenstern und Kellergeschoss sowie frühere Umbauten wichtige Prüfpunkte. Auch Gemeinschaftseigentum bei Eigentumswohnungen sollte mitbetrachtet werden."
+      },
+      {
+        "titel": "Reihen- und Einfamilienhäuser",
+        "text": "Vor dem Kauf eines Hauses im Stadtgebiet oder Umland kann eine Kaufberatung mit Ortstermin helfen, den Zustand der Bausubstanz realistisch einzuschätzen."
+      },
+      {
+        "titel": "Neubau und Sanierung",
+        "text": "Bei Neubauten und umfassenden Sanierungen geht es häufig um Abnahme, Mängeldokumentation und die Kontrolle der Bauausführung während der Bauphase."
+      }
+    ],
+    "ratgeber": [
+      "was-kostet-ein-baugutachter-beim-hauskauf",
+      "oeffentlich-bestellt-vs-freier-baugutachter",
+      "red-flags-gutachtersuche"
+    ]
+  },
+  {
+    "slug": "hamburg",
+    "name": "Hamburg",
+    "bundesland": "Hamburg",
+    "plz": "20095–22769",
+    "plzHinweis": "Überwiegender Bereich der Hamburger Postleitzahlen; einzelne Randlagen liegen außerhalb (Orientierung)",
+    "kurz": "Backstein- und Klinkerbauten, hohe Grundwasserstände in Teilen der Stadt, Neubauquartiere.",
+    "intro": "Hamburg ist geprägt von Backstein- und Klinkerbauten, Siedlungen der Nachkriegszeit und neuen Wohnquartieren. Weil in Teilen der Stadt hohe Grundwasserstände vorkommen, spielen Fragen zu Kellerfeuchte und Abdichtung eine besondere Rolle – neben Kaufberatung, Neubau-Abnahme und Bewertung im Erbfall.",
+    "bestand": [
+      {
+        "titel": "Backstein- und Klinkerfassaden",
+        "text": "Bei älteren Klinkerbauten können Fugen, Schlagregenschutz und Anschlüsse relevant sein. Ein Sachverständiger kann Auffälligkeiten einordnen und weiteren Untersuchungsbedarf benennen."
+      },
+      {
+        "titel": "Keller und Feuchtigkeit",
+        "text": "Feuchte Keller und Abdichtungsfragen sind ein häufiger Anlass. Wichtig ist, Ursache und Ausmaß zu unterscheiden, bevor über Sanierungsmaßnahmen entschieden wird."
+      },
+      {
+        "titel": "Neubauquartiere",
+        "text": "Bei Neubauwohnungen stehen Abnahme und Mängelaufnahme im Mittelpunkt, gegebenenfalls begleitet durch eine baubegleitende Qualitätskontrolle."
+      }
+    ],
+    "ratgeber": [
+      "schimmel-feuchter-keller-bausachverstaendiger",
+      "was-kostet-ein-baugutachter-beim-hauskauf",
+      "red-flags-gutachtersuche"
+    ]
+  },
+  {
+    "slug": "koeln",
+    "name": "Köln",
+    "bundesland": "Nordrhein-Westfalen",
+    "plz": "50667–51149",
+    "plzHinweis": "Postleitzahlen im Kölner Stadtgebiet (Orientierung)",
+    "kurz": "Wiederaufgebaute Innenstadt, Altbau in den Veedeln, Siedlungsbauten und Neubau.",
+    "intro": "Köln und das nahe Bonn haben einen gemischten Bestand aus wiederaufgebauten Innenstadtbereichen, Altbauten in den Veedeln, Siedlungsbauten und Neubauten. Typische Anlässe sind der Kauf von Altbauwohnungen, Feuchtigkeit in Kellern, Bauschäden nach Umbauten sowie Bewertungen im Erbfall.",
+    "bestand": [
+      {
+        "titel": "Altbau in den Veedeln",
+        "text": "Bei Altbauwohnungen lohnt ein Blick auf Leitungen, Fenster, Dach und Keller sowie auf Unterlagen zu Modernisierungen. Auch das Gemeinschaftseigentum kann für Käufer relevant sein."
+      },
+      {
+        "titel": "Wiederaufbau und Nachkriegszeit",
+        "text": "Gebäude aus der Wiederaufbauzeit haben oft eigene konstruktive Besonderheiten. Ein Sachverständiger kann beurteilen, welche Auffälligkeiten näher untersucht werden sollten."
+      },
+      {
+        "titel": "Hochwasser und Starkregen",
+        "text": "In rheinnahen Lagen und nach Starkregen können Feuchteschäden auftreten. Eine fachliche Einschätzung hilft, Ursachen und notwendige Maßnahmen zu klären."
+      }
+    ],
+    "ratgeber": [
+      "baugutachter-koeln-bonn-altbau",
+      "schimmel-feuchter-keller-bausachverstaendiger",
+      "geerbte-immobilie-bewerten-kurzgutachten-verkehrswert"
+    ]
+  },
+  {
+    "slug": "frankfurt",
+    "name": "Frankfurt am Main",
+    "bundesland": "Hessen",
+    "plz": "60306–60599",
+    "plzHinweis": "Postleitzahlen im Frankfurter Stadtgebiet (Orientierung), Kurzform: Frankfurt",
+    "kurz": "Wiederaufgebaute Innenstadt, Gründerzeitviertel, Hochhaus- und Neubauquartiere.",
+    "intro": "Frankfurt am Main verbindet eine wiederaufgebaute Innenstadt mit Gründerzeitvierteln, Wohnsiedlungen und neueren Hochhaus- und Quartiersentwicklungen. Häufige Anlässe für Baugutachter sind die Prüfung von Eigentumswohnungen vor dem Kauf, die Abnahme von Neubauten, Bauschäden sowie Verkehrswertgutachten im Erbfall.",
+    "bestand": [
+      {
+        "titel": "Gründerzeitviertel",
+        "text": "In älteren Vierteln sind Zustand von Fassaden, Dächern, Treppenhäusern und Kellern sowie frühere Umbauten wichtige Themen bei Kauf und Sanierung."
+      },
+      {
+        "titel": "Eigentumswohnungen in größeren Anlagen",
+        "text": "Bei Wohnungen in größeren Wohnanlagen sollten neben der Wohnung selbst auch Gemeinschaftseigentum und Beschlüsse der Eigentümergemeinschaft berücksichtigt werden."
+      },
+      {
+        "titel": "Neubau und Aufstockung",
+        "text": "Bei Neubauten, Aufstockungen und Dachgeschossausbauten geht es häufig um Abnahme, Ausführungsqualität und die Dokumentation von Mängeln."
+      }
+    ],
+    "ratgeber": [
+      "neubau-abnahme-mit-baugutachter",
+      "geerbte-immobilie-bewerten-kurzgutachten-verkehrswert",
+      "oeffentlich-bestellt-vs-freier-baugutachter"
+    ]
+  }
+]

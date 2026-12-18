@@ -1,0 +1,29 @@
+[
+  {
+    "key": "oeffentlich-bestellt",
+    "label": "Öffentlich bestellt & vereidigt (IHK/HWK)",
+    "kurz": "Öffentlich bestellt",
+    "badge": "emerald",
+    "beschreibung": "Von einer zuständigen Stelle, etwa einer Industrie- und Handelskammer (IHK) oder Handwerkskammer (HWK), öffentlich bestellt und vereidigt. Die Bestellung setzt unter anderem den Nachweis besonderer Sachkunde voraus und ist an ein bestimmtes Sachgebiet gebunden.",
+    "pruefung": "Eintrag im jeweiligen Sachgebiet über das Sachverständigenverzeichnis der IHKs prüfbar.",
+    "geeignet": "Häufig gefragt bei gerichtlichen Verfahren und wenn eine besondere Neutralität erwartet wird."
+  },
+  {
+    "key": "zertifiziert",
+    "label": "Zertifiziert (DIN EN ISO/IEC 17024)",
+    "kurz": "Zertifiziert (17024)",
+    "badge": "sky",
+    "beschreibung": "Personenzertifizierung durch eine Zertifizierungsstelle nach DIN EN ISO/IEC 17024. Die Zertifizierung bezieht sich auf ein festgelegtes Kompetenzprofil und wird in der Regel befristet erteilt.",
+    "pruefung": "Zertifikat mit Gültigkeitsdauer und Zertifizierungsstelle beim Anbieter erfragen; ggf. bei der Zertifizierungsstelle bzw. deren Akkreditierung nachvollziehen.",
+    "geeignet": "Kann ein Hinweis auf geprüfte Kompetenz sein; Umfang und Sachgebiet des Zertifikats beachten."
+  },
+  {
+    "key": "frei",
+    "label": "Freier Bausachverständiger",
+    "kurz": "Freier Sachverständiger",
+    "badge": "amber",
+    "beschreibung": "Die Bezeichnung „Sachverständiger“ ist nicht allgemein geschützt. Freie Bausachverständige können über umfangreiche Erfahrung verfügen, müssen aber keine öffentliche Bestellung oder Zertifizierung nachweisen.",
+    "pruefung": "Qualifikation, Referenzen, Ausbildung und Berufshaftpflicht gezielt erfragen und Nachweise ansehen.",
+    "geeignet": "Je nach Anlass und Erfahrung eine Option; bei rechtlich bedeutsamen Gutachten Qualifikation besonders sorgfältig prüfen."
+  }
+]

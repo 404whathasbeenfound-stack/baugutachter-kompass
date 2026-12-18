@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProfileCard from '../../components/ProfileCard.astro';
+import { gutachter, stadtBySlug, anlassBySlug, qualifikationByKey, gutachterByStadt, breadcrumbLd, MUSTER_LABEL, type Gutachter } from '../../lib/data';
+
+export function getStaticPaths() {
+  return gutachter.map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+interface Props { g: Gutachter }
+const { g } = Astro.props;
+const stadt = stadtBySlug(g.stadt)!;
+const qual = qualifikationByKey(g.qualifikation)!;
+const weitere = gutachterByStadt(g.stadt).filter((x) => x.slug !== g.slug);
+const crumbs = [
+  { name: stadt.name, url: `/stadt/${stadt.slug}/` },
+  { name: g.name, url: `/gutachter/${g.slug}/` },
+];
+---
+<BaseLayout
+  title={`${g.name} – Musterprofil`}
+  description={`Musterprofil (Beispieldaten – Prototyp) für ${g.name} in ${stadt.name}: ${qual.label}. Keine echte Person oder Kanzlei.`}
+  jsonLd={[breadcrumbLd([{ name: 'Startseite', url: '/' }, ...crumbs], Astro.site)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <header class="page-head">
+    <div class="container">
+      <div class="note note-muster" role="note" style="margin-bottom:1rem">
+        <strong>⚠ {MUSTER_LABEL}.</strong> Name, Sachgebiet, Kontaktdaten und Angaben sind frei erfunden und dienen ausschließlich der Darstellung im lokalen Prototyp.
+      </div>
+      <h1>{g.name}</h1>
+      <p class="lead">{g.beschreibung}</p>
+      <div class="meta-line">
+        <span class={`badge badge-${qual.badge}`}>{qual.label}</span>
+        <a class="badge badge-slate" href={`/stadt/${stadt.slug}/`}>{stadt.name}</a>
+        <span class="badge badge-muster">Musterprofil (Beispieldaten)</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container with-aside">
+      <div>
+        <h2>Profildaten (Musterangaben)</h2>
+        <dl class="kv">
+          <dt>Sachgebiet</dt><dd>{g.sachgebiet}</dd>
+          <dt>Bestellungsart / Qualifikation</dt><dd>{g.bestellungsart}</dd>
+          <dt>Bestellung / Zertifizierung</dt><dd>{g.bestellungsbehoerde}</dd>
+          <dt>Region</dt><dd>{g.region}</dd>
+          <dt>Stadt</dt><dd><a href={`/stadt/${stadt.slug}/`}>{stadt.name}</a> ({stadt.bundesland})</dd>
+          <dt>Anlässe</dt>
+          <dd class="badges">{g.anlaesse.map((a) => <a class="badge badge-slate" href={`/anlass/${a}/`}>{anlassBySlug(a)?.name ?? a}</a>)}</dd>
+          <dt>Schwerpunkte</dt><dd>{g.schwerpunkte.join(', ')}</dd>
+          <dt>Leistungen</dt><dd><ul style="margin:0;padding-left:1.1rem">{g.leistungen.map((l) => <li>{l}</li>)}</ul></dd>
+        </dl>
+
+        <h2 style="margin-top:2rem">Kontakt (Platzhalter)</h2>
+        <dl class="kv">
+          <dt>Telefon</dt><dd>{g.kontakt.telefon}</dd>
+          <dt>E-Mail</dt><dd>{g.kontakt.email}</dd>
+          <dt>Website</dt><dd>{g.kontakt.website} <span class="badge badge-slate">nicht verlinkt – Platzhalter</span></dd>
+          <dt>Adresse</dt><dd>{g.kontakt.adresse}</dd>
+        </dl>
+
+        <h2 style="margin-top:2rem">Verifizierungsstatus</h2>
+        <div class="verify-box">
+          <header><span>Transparenz zur Prüfung</span><span class="badge badge-amber">{g.verifizierung.status}</span></header>
+          <div class="body">
+            <p>{g.verifizierung.hinweis}</p>
+            <dl class="kv">
+              <dt>Stand</dt><dd>{g.verifizierung.stand}</dd>
+              <dt>Qualifikationsstufe</dt><dd>{qual.label}</dd>
+              <dt>So würde geprüft</dt><dd>{qual.pruefung}</dd>
+            </dl>
+            <p style="margin:.6rem 0 0;font-size:.9rem"><a href="/methodik/">Mehr zur Methodik und zu geplanten Prüfschritten →</a></p>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="aside-box">
+          <h2>Anfrage</h2>
+          <p style="font-size:.92rem">Im Prototyp ist keine Kontaktaufnahme möglich. Es werden keine Daten übertragen oder gespeichert.</p>
+          <button class="btn" type="button" disabled aria-disabled="true" style="width:100%">Anfrage senden (Demo – deaktiviert)</button>
+          <p style="font-size:.82rem;color:var(--slate-600);margin:.6rem 0 0">Deaktiviert, da es sich um ein Musterprofil handelt.</p>
+        </div>
+        <div class="aside-box">
+          <h2>Qualifikation einordnen</h2>
+          <p style="font-size:.92rem">{qual.beschreibung}</p>
+          <a href="/ratgeber/oeffentlich-bestellt-vs-freier-baugutachter/">Ratgeber zur Qualifikation →</a>
+        </div>
+        <div class="aside-box">
+          <h2>Kosten orientieren</h2>
+          <a href="/kosten-rechner/">Zum Kosten-Orientierungsrechner →</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {weitere.length > 0 && (
+    <section class="section alt" aria-labelledby="weitere-title">
+      <div class="container">
+        <div class="section-head"><div><h2 id="weitere-title">Weitere Musterprofile in {stadt.name}</h2></div><a href={`/stadt/${stadt.slug}/`}>Alle in {stadt.name} →</a></div>
+        <div class="grid grid-3">{weitere.map((w) => <ProfileCard g={w} showStadt={false} />)}</div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

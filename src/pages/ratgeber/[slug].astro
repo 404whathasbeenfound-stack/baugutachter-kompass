@@ -1,0 +1,106 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RatgeberCard from '../../components/RatgeberCard.astro';
+import Faq from '../../components/Faq.astro';
+import ProfileCard from '../../components/ProfileCard.astro';
+import { anlassBySlug, stadtBySlug, gutachter, breadcrumbLd, faqLd } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('ratgeber');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry, entries } }));
+}
+const { entry, entries } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const toc = headings.filter((h) => h.depth === 2);
+const relatedAnlaesse = d.anlaesse.map((a) => anlassBySlug(a)).filter((a) => !!a);
+const relatedStaedte = d.staedte.map((s) => stadtBySlug(s)).filter((s) => !!s);
+const others = entries.filter((e) => e.id !== entry.id).sort((a, b) => {
+  const score = (x: typeof e) => x.data.anlaesse.filter((a) => d.anlaesse.includes(a)).length + x.data.staedte.filter((s) => d.staedte.includes(s)).length;
+  return score(b) - score(a) || a.data.order - b.data.order;
+}).slice(0, 3);
+const muster = relatedStaedte.length ? gutachter.filter((g) => relatedStaedte.some((s) => s.slug === g.stadt)) : [];
+const crumbs = [{ name: 'Ratgeber', url: '/ratgeber/' }, { name: d.title, url: `/ratgeber/${entry.id}/` }];
+const ld: unknown[] = [breadcrumbLd([{ name: 'Startseite', url: '/' }, ...crumbs], Astro.site)];
+if (d.faq.length) ld.push(faqLd(d.faq));
+const updatedFmt = new Date(d.updated + 'T00:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
+---
+<BaseLayout title={d.seoTitle ?? d.title} description={d.description} jsonLd={ld}>
+  <Breadcrumbs items={crumbs} />
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow" style="color:var(--emerald-800)">Ratgeber</span>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.teaser}</p>
+      <div class="meta-line">
+        <span class="badge badge-slate">Stand: {updatedFmt}</span>
+        <span class="badge badge-slate">{d.readingTime}</span>
+        {relatedAnlaesse.map((a) => <a class="badge badge-emerald" href={`/anlass/${a.slug}/`}>{a.kurz}</a>)}
+        {relatedStaedte.map((s) => <a class="badge badge-sky" href={`/stadt/${s.slug}/`}>{s.name}</a>)}
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container with-aside">
+      <article class="prose">
+        {toc.length > 1 && (
+          <nav class="toc" aria-label="Inhaltsverzeichnis">
+            <strong>Inhalt</strong>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        <Content />
+        <Faq faq={d.faq} />
+        {d.sources.length > 0 && (
+          <section aria-labelledby="quellen-title">
+            <h2 id="quellen-title">Quellen &amp; weiterführende Links</h2>
+            <ul>{d.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>)}</ul>
+          </section>
+        )}
+        <p class="note note-slate" style="margin-top:1.5rem">Dieser Beitrag bietet allgemeine Orientierung und ersetzt keine Rechts-, Steuer- oder Fachberatung im Einzelfall. Kostenangaben sind unverbindliche Orientierungswerte.</p>
+      </article>
+      <aside>
+        <div class="aside-box">
+          <h2>Kosten orientieren</h2>
+          <p style="font-size:.92rem">Unverbindliche Orientierungsspanne nach Objektart, Anlass und Wohnfläche.</p>
+          <a class="btn btn-primary" href="/kosten-rechner/">Zum Kosten-Rechner</a>
+        </div>
+        {relatedAnlaesse.length > 0 && (
+          <div class="aside-box">
+            <h2>Passende Anlässe</h2>
+            <ul>{relatedAnlaesse.map((a) => <li><a href={`/anlass/${a.slug}/`}>{a.name}</a></li>)}</ul>
+          </div>
+        )}
+        <div class="aside-box">
+          <h2>Pilotstädte</h2>
+          <ul>
+            <li><a href="/stadt/berlin/">Berlin</a></li>
+            <li><a href="/stadt/muenchen/">München</a></li>
+            <li><a href="/stadt/hamburg/">Hamburg</a></li>
+            <li><a href="/stadt/koeln/">Köln</a></li>
+            <li><a href="/stadt/frankfurt/">Frankfurt</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {muster.length > 0 && (
+    <section class="section alt" aria-labelledby="rm-title">
+      <div class="container">
+        <div class="section-head"><div><h2 id="rm-title">Musterprofile in {relatedStaedte.map((s) => s.name).join(', ')}</h2><p>Musterprofile (Beispieldaten – Prototyp, keine echte Person/Kanzlei).</p></div></div>
+        <div class="grid grid-3">{muster.map((g) => <ProfileCard g={g} showStadt={false} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="weitere-ratgeber">
+    <div class="container">
+      <div class="section-head"><div><h2 id="weitere-ratgeber">Weitere Ratgeber</h2></div><a href="/ratgeber/">Alle Ratgeber →</a></div>
+      <div class="grid grid-3">{others.map((r) => <RatgeberCard id={r.id} title={r.data.title} teaser={r.data.teaser} readingTime={r.data.readingTime} />)}</div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
+import { anlaesse, breadcrumbLd, faqLd } from '../lib/data';
+
+const faq = [
+  { q: 'Ist die berechnete Spanne ein Angebot?', a: 'Nein. Der Rechner liefert unverbindliche Orientierungswerte auf Basis eines vereinfachten Rechenmodells. Ein verbindliches Honorar ergibt sich nur aus einem individuellen Angebot des jeweiligen Anbieters.' },
+  { q: 'Warum unterscheiden sich Honorare so stark?', a: 'Einfluss haben unter anderem Anlass, Größe und Art des Objekts, Untersuchungstiefe, Messungen oder Laboranalysen, die Art des Berichts (mündlich, Kurzbericht, ausführliches Gutachten), Anfahrt und Region.' },
+  { q: 'Gilt für Gutachter die HOAI?', a: 'Die HOAI regelt Honorare für Architekten- und Ingenieurleistungen. Gutachterhonorare werden häufig frei vereinbart. Für gerichtliche Sachverständige gelten besondere Regeln, unter anderem nach dem JVEG.' },
+];
+const crumbs = [{ name: 'Kosten-Orientierungsrechner', url: '/kosten-rechner/' }];
+---
+<BaseLayout
+  title="Kosten-Orientierungsrechner für Baugutachter"
+  description="Unverbindliche Orientierungsspanne für Baugutachter-Leistungen berechnen: Objektart, Anlass und Wohnfläche bzw. Umfang. Prototyp mit Modellwerten, kein Angebot."
+  jsonLd={[breadcrumbLd([{ name: 'Startseite', url: '/' }, ...crumbs], Astro.site), faqLd(faq)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow" style="color:var(--emerald-800)">Orientierung statt Angebot</span>
+      <h1>Kosten-Orientierungsrechner</h1>
+      <p class="lead">Wählen Sie Objektart, Anlass und Wohnfläche bzw. Umfang. Der Rechner zeigt eine <strong>unverbindliche Orientierungsspanne</strong> in Euro – berechnet lokal in Ihrem Browser.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="note note-amber" style="margin-bottom:1.4rem">
+        <strong>Unverbindliche Orientierungswerte:</strong> Die Spannen beruhen auf einem vereinfachten, für diesen Prototyp hinterlegten Rechenmodell mit Modellwerten. Sie sind keine erhobene Marktstatistik, keine Preisempfehlung und kein Angebot. Tatsächliche Honorare können deutlich abweichen.
+      </div>
+
+      <form class="calc" id="rechner" novalidate>
+        <div>
+          <fieldset>
+            <legend>1. Objektart</legend>
+            <div class="option-list">
+              <label class="option"><input type="radio" name="objekt" value="wohnung" checked /><span>Eigentumswohnung<small>Betrachtung vor allem der Wohnung; Gemeinschaftseigentum ggf. ergänzend</small></span></label>
+              <label class="option"><input type="radio" name="objekt" value="efh" /><span>Einfamilien- oder Reihenhaus<small>inkl. Dach, Keller und Fassade, soweit zugänglich</small></span></label>
+              <label class="option"><input type="radio" name="objekt" value="dhh" /><span>Doppelhaushälfte<small>ähnlich Einfamilienhaus, ggf. Grenzbauteile</small></span></label>
+              <label class="option"><input type="radio" name="objekt" value="mfh" /><span>Mehrfamilienhaus<small>mehrere Einheiten, größerer Umfang</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Anlass</legend>
+            <div class="option-list">
+              {anlaesse.map((a, i) => (
+                <label class="option"><input type="radio" name="anlass" value={a.slug} checked={i === 0} /><span>{a.name}<small>{a.teaser}</small></span></label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Wohnfläche / Umfang</legend>
+            <div class="field" style="max-width:260px">
+              <label for="flaeche">Wohnfläche in m²</label>
+              <input type="number" id="flaeche" name="flaeche" min="20" max="2000" step="5" value="120" inputmode="numeric" />
+            </div>
+            <div class="option-list" style="margin-top:.8rem">
+              <label class="option"><input type="checkbox" id="bericht" name="bericht" /><span>Ausführlicher schriftlicher Bericht / Gutachten statt Kurzbericht<small>höherer Aufwand für Ausarbeitung und Dokumentation</small></span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <h2>Unverbindliche Orientierungsspanne</h2>
+          <div class="range" id="res-range">–</div>
+          <div class="sub" id="res-sub">Modellwerte des Prototyps, brutto/netto nicht differenziert</div>
+          <div class="range-bar" aria-hidden="true"><span id="res-bar" style="left:0;right:0"></span></div>
+          <dl>
+            <dt>Objektart</dt><dd id="res-objekt">–</dd>
+            <dt>Anlass</dt><dd id="res-anlass">–</dd>
+            <dt>Wohnfläche</dt><dd id="res-flaeche">–</dd>
+            <dt>Berichtsform</dt><dd id="res-bericht">–</dd>
+          </dl>
+          <p style="font-size:.82rem;margin:1rem 0 0;color:#cbd5e1">Kein Angebot. Holen Sie vor einer Beauftragung ein individuelles, schriftliches Angebot ein.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container with-aside">
+      <div class="prose">
+        <h2>Typische Kostenfaktoren</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Faktor</th><th scope="col">Warum er das Honorar beeinflusst</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Anlass und Fragestellung</th><td>Eine kurze Einschätzung beim Kauf ist meist weniger aufwendig als eine Ursachenklärung bei Bauschäden oder ein ausführliches Verkehrswertgutachten.</td></tr>
+              <tr><th scope="row">Objektart und Größe</th><td>Mehr Wohnfläche, mehrere Einheiten oder schwer zugängliche Bauteile erhöhen den Aufwand.</td></tr>
+              <tr><th scope="row">Untersuchungstiefe</th><td>Messungen, Bauteilöffnungen oder Laboranalysen verursachen zusätzlichen Aufwand und ggf. Fremdkosten.</td></tr>
+              <tr><th scope="row">Art des Ergebnisses</th><td>Mündliche Erläuterung, Kurzbericht und ausführliches Gutachten unterscheiden sich im Aufwand.</td></tr>
+              <tr><th scope="row">Unterlagen</th><td>Fehlende Pläne oder unklare Flächenangaben können zusätzliche Recherchen erfordern.</td></tr>
+              <tr><th scope="row">Anfahrt und Region</th><td>Anfahrtskosten und regionale Unterschiede können hinzukommen.</td></tr>
+              <tr><th scope="row">Termine</th><td>Mehrere Ortstermine, etwa bei Baubegleitung oder Nachkontrolle, werden oft gesondert berechnet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>So rechnet das Modell (transparent)</h2>
+        <p>Das Modell startet mit einer Basisspanne je Anlass, multipliziert diese mit Faktoren für Objektart und Wohnflächenklasse und optional mit einem Zuschlag für einen ausführlichen Bericht. Die Modellwerte dienen nur der Veranschaulichung.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Anlass</th><th scope="col">Basis-Modellspanne</th></tr></thead>
+            <tbody id="modell-basis"></tbody>
+          </table>
+        </div>
+        <p style="font-size:.9rem">Objektfaktoren (Modell): Eigentumswohnung 0,85 · Doppelhaushälfte 0,95 · Einfamilienhaus 1,00 · Mehrfamilienhaus 1,50. Flächenklassen (Modell): bis 80 m² × 0,90 · bis 150 m² × 1,00 · bis 250 m² × 1,20 · über 250 m² × 1,45. Ausführlicher Bericht (Modell): × 1,35.</p>
+
+        <Faq faq={faq} />
+        <p>Weiterlesen: <a href="/ratgeber/was-kostet-ein-baugutachter-beim-hauskauf/">Was kostet ein Baugutachter beim Hauskauf?</a></p>
+      </div>
+      <aside>
+        <div class="aside-box">
+          <h2>Vor der Beauftragung fragen</h2>
+          <ul>
+            <li>Ist das Honorar pauschal oder nach Aufwand?</li>
+            <li>Sind Anfahrt, Messungen und Labor enthalten?</li>
+            <li>Ist ein schriftlicher Bericht enthalten?</li>
+            <li>Fällt Umsatzsteuer an?</li>
+          </ul>
+        </div>
+        <div class="aside-box note-slate">
+          <h2>Quellenhinweis</h2>
+          <p style="font-size:.9rem">Für gerichtliche Vergütung siehe <a href="https://www.gesetze-im-internet.de/jveg/" rel="noopener" target="_blank">JVEG</a>; zur HOAI siehe <a href="https://www.gesetze-im-internet.de/hoai_2013/" rel="noopener" target="_blank">HOAI</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Vereinfachtes Rechenmodell mit Modellwerten – unverbindliche Orientierungswerte
+  type Spanne = [number, number];
+  const BASIS: Record<string, { label: string; spanne: Spanne }> = {
+    'hauskauf-check': { label: 'Hauskauf-Check / Kaufberatung', spanne: [400, 900] },
+    'neubau-abnahme': { label: 'Neubau-Abnahme & Baubegleitung', spanne: [450, 1000] },
+    'schimmel-feuchtigkeit': { label: 'Schimmel & Feuchtigkeit', spanne: [350, 900] },
+    'bauschaeden': { label: 'Bauschäden & Baumängel', spanne: [700, 1800] },
+    'verkehrswert-erbe': { label: 'Verkehrswertgutachten & Erbe', spanne: [900, 2500] },
+  };
+  const OBJEKT: Record<string, { label: string; f: number }> = {
+    wohnung: { label: 'Eigentumswohnung', f: 0.85 },
+    efh: { label: 'Einfamilien- oder Reihenhaus', f: 1.0 },
+    dhh: { label: 'Doppelhaushälfte', f: 0.95 },
+    mfh: { label: 'Mehrfamilienhaus', f: 1.5 },
+  };
+  const flaechenFaktor = (m2: number) => (m2 <= 80 ? 0.9 : m2 <= 150 ? 1.0 : m2 <= 250 ? 1.2 : 1.45);
+  const eur = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  const rund = (n: number) => Math.round(n / 50) * 50;
+
+  const form = document.getElementById('rechner') as HTMLFormElement;
+  const flaeche = document.getElementById('flaeche') as HTMLInputElement;
+  const bericht = document.getElementById('bericht') as HTMLInputElement;
+  const set = (id: string, text: string) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+
+  function calc() {
+    const objektKey = (form.querySelector<HTMLInputElement>('input[name="objekt"]:checked')?.value) ?? 'efh';
+    const anlassKey = (form.querySelector<HTMLInputElement>('input[name="anlass"]:checked')?.value) ?? 'hauskauf-check';
+    let m2 = Number(flaeche.value);
+    if (!Number.isFinite(m2) || m2 <= 0) m2 = 120;
+    m2 = Math.min(2000, Math.max(20, m2));
+    const basis = BASIS[anlassKey] ?? BASIS['hauskauf-check'];
+    const objekt = OBJEKT[objektKey] ?? OBJEKT.efh;
+    const faktor = objekt.f * flaechenFaktor(m2) * (bericht.checked ? 1.35 : 1);
+    const min = rund(basis.spanne[0] * faktor);
+    const max = rund(basis.spanne[1] * faktor);
+    set('res-range', eur.format(min) + ' – ' + eur.format(max));
+    set('res-objekt', objekt.label);
+    set('res-anlass', basis.label);
+    set('res-flaeche', m2 + ' m²');
+    set('res-bericht', bericht.checked ? 'Ausführlicher Bericht / Gutachten' : 'Kurzbericht / mündliche Einschätzung');
+    const bar = document.getElementById('res-bar');
+    if (bar) {
+      const scaleMax = 6000;
+      bar.style.left = Math.min(100, (min / scaleMax) * 100) + '%';
+      bar.style.right = Math.max(0, 100 - Math.min(100, (max / scaleMax) * 100)) + '%';
+    }
+  }
+
+  // Vorauswahl über URL (?anlass=...)
+  const wanted = new URLSearchParams(location.search).get('anlass');
+  if (wanted && BASIS[wanted]) {
+    const r = form.querySelector<HTMLInputElement>('input[name="anlass"][value="' + wanted + '"]');
+    if (r) r.checked = true;
+  }
+
+  form.addEventListener('input', calc);
+  form.addEventListener('change', calc);
+  form.addEventListener('submit', (e) => e.preventDefault());
+
+  const tbody = document.getElementById('modell-basis');
+  if (tbody) {
+    for (const k of Object.keys(BASIS)) {
+      const tr = document.createElement('tr');
+      const th = document.createElement('th'); th.scope = 'row'; th.textContent = BASIS[k].label;
+      const td = document.createElement('td'); td.textContent = eur.format(BASIS[k].spanne[0]) + ' – ' + eur.format(BASIS[k].spanne[1]) + ' (Modellwert)';
+      tr.append(th, td); tbody.appendChild(tr);
+    }
+  }
+  calc();
+</script>

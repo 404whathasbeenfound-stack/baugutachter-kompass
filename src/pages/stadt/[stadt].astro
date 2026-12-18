@@ -1,0 +1,150 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProfileCard from '../../components/ProfileCard.astro';
+import RatgeberCard from '../../components/RatgeberCard.astro';
+import { staedte, anlaesse, qualifikationen, gutachterByStadt, breadcrumbLd, type Stadt } from '../../lib/data';
+
+export function getStaticPaths() {
+  return staedte.map((s) => ({ params: { stadt: s.slug }, props: { stadt: s } }));
+}
+interface Props { stadt: Stadt }
+const { stadt } = Astro.props;
+const profile = gutachterByStadt(stadt.slug);
+const alleRatgeber = await getCollection('ratgeber');
+const related = stadt.ratgeber.map((id) => alleRatgeber.find((r) => r.id === id)).filter((r) => !!r);
+const andere = staedte.filter((s) => s.slug !== stadt.slug);
+const crumbs = [{ name: 'Städte', url: '/#cities-title' }, { name: stadt.name, url: `/stadt/${stadt.slug}/` }];
+---
+<BaseLayout
+  title={`Baugutachter ${stadt.name}: Auswahl nach Anlass & Qualifikation`}
+  description={`Baugutachter und Bausachverständige in ${stadt.name} (PLZ ${stadt.plz}): lokaler Gebäudebestand, Filter nach Anlass und Qualifikation. Prototyp mit Musterprofilen.`}
+  jsonLd={[breadcrumbLd([{ name: 'Startseite', url: '/' }, ...crumbs], Astro.site)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow" style="color:var(--emerald-800)">Stadt-Seite · {stadt.bundesland}</span>
+      <h1>Baugutachter &amp; Bausachverständige in {stadt.name}</h1>
+      <p class="lead">{stadt.intro}</p>
+      <div class="meta-line">
+        <span class="badge badge-slate">PLZ {stadt.plz}</span>
+        <span class="badge badge-slate">{profile.length} Musterprofile</span>
+        <span class="badge badge-muster">Nur Musterprofile (Beispieldaten)</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="bestand-title">
+    <div class="container">
+      <div class="section-head"><div><h2 id="bestand-title">Gebäudebestand in {stadt.name}: worauf es ankommen kann</h2><p>{stadt.plzHinweis}.</p></div></div>
+      <div class="grid grid-3">
+        {stadt.bestand.map((b) => (
+          <div class="card"><h3>{b.titel}</h3><p>{b.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="profile-title">
+    <div class="container">
+      <div class="section-head"><div><h2 id="profile-title">Musterprofile in {stadt.name}</h2><p>Filtern Sie nach Anlass und Qualifikation. Die Filterauswahl wird in der Adresszeile gespeichert und kann geteilt werden.</p></div></div>
+      <form class="filter-panel" id="stadt-filter">
+        <div class="filter-grid two">
+          <div class="field">
+            <label for="sf-anlass">Anlass</label>
+            <select id="sf-anlass" name="anlass">
+              <option value="">Alle Anlässe</option>
+              {anlaesse.map((a) => <option value={a.slug}>{a.name}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="sf-qual">Qualifikation</label>
+            <select id="sf-qual" name="qualifikation">
+              <option value="">Alle Qualifikationen</option>
+              {qualifikationen.map((q) => <option value={q.key}>{q.label}</option>)}
+            </select>
+          </div>
+          <button class="btn btn-secondary" type="reset">Zurücksetzen</button>
+        </div>
+      </form>
+      <p class="filter-status" aria-live="polite"><span><strong id="sf-count">{profile.length}</strong> von {profile.length} Musterprofilen in {stadt.name}</span></p>
+      <div class="grid grid-3" id="sf-results">
+        {profile.map((g) => <ProfileCard g={g} showStadt={false} />)}
+      </div>
+      <p class="empty-state" id="sf-empty" hidden>Keine Musterprofile für diese Kombination in {stadt.name}. <button class="btn btn-secondary" type="button" id="sf-reset-2">Filter zurücksetzen</button></p>
+      <p class="note note-muster" style="margin-top:1rem"><strong>Musterprofile (Beispieldaten – Prototyp, keine echte Person/Kanzlei):</strong> Namen, Sachgebiete und Kontaktdaten sind frei erfunden und dienen nur der Darstellung.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="anlaesse-stadt-title">
+    <div class="container">
+      <div class="section-head"><div><h2 id="anlaesse-stadt-title">Anlässe in {stadt.name}</h2></div></div>
+      <div class="grid grid-5">
+        {anlaesse.map((a) => (
+          <a class="card card-link" href={`/anlass/${a.slug}/`}><h3>{a.kurz}</h3><p>{a.teaser}</p></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section alt" aria-labelledby="rel-title">
+      <div class="container">
+        <div class="section-head"><div><h2 id="rel-title">Passende Ratgeber</h2></div><a href="/ratgeber/">Alle Ratgeber →</a></div>
+        <div class="grid grid-3">
+          {related.map((r) => <RatgeberCard id={r.id} title={r.data.title} teaser={r.data.teaser} readingTime={r.data.readingTime} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="andere-title">
+    <div class="container">
+      <h2 id="andere-title">Weitere Pilotstädte</h2>
+      <div class="badges">{andere.map((s) => <a class="badge badge-slate" href={`/stadt/${s.slug}/`}>Baugutachter {s.name}</a>)}</div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('stadt-filter') as HTMLFormElement | null;
+  const anlassSel = document.getElementById('sf-anlass') as HTMLSelectElement | null;
+  const qualSel = document.getElementById('sf-qual') as HTMLSelectElement | null;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#sf-results [data-profile]'));
+  const count = document.getElementById('sf-count');
+  const empty = document.getElementById('sf-empty');
+
+  function apply(updateUrl = true) {
+    const a = anlassSel?.value ?? '';
+    const q = qualSel?.value ?? '';
+    let visible = 0;
+    for (const c of cards) {
+      const ok = (!a || (c.dataset.anlaesse ?? '').split(' ').includes(a)) && (!q || c.dataset.qualifikation === q);
+      c.hidden = !ok;
+      if (ok) visible++;
+    }
+    if (count) count.textContent = String(visible);
+    if (empty) empty.hidden = visible !== 0;
+    if (updateUrl) {
+      const p = new URLSearchParams();
+      if (a) p.set('anlass', a);
+      if (q) p.set('qualifikation', q);
+      const qs = p.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+    }
+  }
+  // Vorauswahl aus URL (z. B. vom Schnellfilter der Startseite)
+  const params = new URLSearchParams(location.search);
+  const pa = params.get('anlass');
+  const pq = params.get('qualifikation');
+  if (anlassSel && pa && Array.from(anlassSel.options).some((o) => o.value === pa)) anlassSel.value = pa;
+  if (qualSel && pq && Array.from(qualSel.options).some((o) => o.value === pq)) qualSel.value = pq;
+
+  form?.addEventListener('change', () => apply());
+  form?.addEventListener('submit', (e) => e.preventDefault());
+  form?.addEventListener('reset', () => setTimeout(() => apply(), 0));
+  document.getElementById('sf-reset-2')?.addEventListener('click', () => { form?.reset(); setTimeout(() => apply(), 0); });
+  apply(false);
+</script>

@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import { staedte, anlaesse, jsonLd } from '../lib/data';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: unknown[];
+}
+const { title, description, jsonLd: ld = [] } = Astro.props;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const canonical = new URL(path, Astro.site ?? 'https://example.invalid').href;
+const fullTitle = title.includes('Baugutachter-Verzeichnis') ? title : `${title} | Baugutachter-Verzeichnis`;
+const current = (prefix: string) => (path.startsWith(prefix) ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="generator" content={Astro.generator} />
+    {ld.map((d) => <script type="application/ld+json" set:html={jsonLd(d)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+    <div class="proto-banner" role="note">
+      <div class="container">
+        <span aria-hidden="true">🧪</span>
+        <span><strong>Lokaler Prototyp:</strong> Alle Einträge sind <strong>Musterprofile (Beispieldaten)</strong> – keine echten Personen oder Kanzleien. Kostenangaben sind unverbindliche Orientierungswerte. Nicht veröffentlicht.</span>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="/">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#17365c"/><path d="M14 32 32 16l18 16" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 30v18h24V30" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/><path d="m26 39 4 4 8-9" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Baugutachter-Verzeichnis<small>Bausachverständige in DACH · Prototyp</small></span>
+        </a>
+        <nav class="nav" aria-label="Hauptnavigation">
+          <a href="/stadt/berlin/" aria-current={current('/stadt/')}>Städte</a>
+          <a href="/anlass/hauskauf-check/" aria-current={current('/anlass/')}>Anlässe</a>
+          <a href="/kosten-rechner/" aria-current={current('/kosten-rechner/')}>Kosten-Rechner</a>
+          <a href="/ratgeber/" aria-current={current('/ratgeber/')}>Ratgeber</a>
+          <a href="/fuer-gutachter/" aria-current={current('/fuer-gutachter/')}>Für Gutachter</a>
+          <a href="/methodik/" aria-current={current('/methodik/')}>Methodik</a>
+        </nav>
+      </div>
+    </header>
+    <main id="inhalt">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h2>Baugutachter-Verzeichnis</h2>
+            <p>Orientierung bei der Suche nach Baugutachtern und Bausachverständigen – nach Stadt, Anlass und Qualifikation. Dieser Prototyp läuft ausschließlich lokal und enthält nur Musterdaten.</p>
+          </div>
+          <div>
+            <h2>Pilotstädte</h2>
+            <ul>{staedte.map((s) => <li><a href={`/stadt/${s.slug}/`}>Baugutachter {s.name}</a></li>)}</ul>
+          </div>
+          <div>
+            <h2>Anlässe</h2>
+            <ul>{anlaesse.map((a) => <li><a href={`/anlass/${a.slug}/`}>{a.name}</a></li>)}</ul>
+          </div>
+          <div>
+            <h2>Service</h2>
+            <ul>
+              <li><a href="/kosten-rechner/">Kosten-Orientierungsrechner</a></li>
+              <li><a href="/ratgeber/">Ratgeber</a></li>
+              <li><a href="/fuer-gutachter/">Für Gutachter</a></li>
+              <li><a href="/methodik/">Methodik &amp; Transparenz</a></li>
+              <li><a href="/impressum/">Impressum</a></li>
+              <li><a href="/datenschutz/">Datenschutz</a></li>
+              <li><a href="/sitemap-index.xml">Sitemap</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          Lokaler Prototyp · Keine echten Einträge · Alle Profile sind Musterprofile (Beispieldaten – Prototyp, keine echte Person/Kanzlei) · Keine Rechtsberatung.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

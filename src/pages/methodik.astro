@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { breadcrumbLd, qualifikationen } from '../lib/data';
+const crumbs = [{ name: 'Methodik & Transparenz', url: '/methodik/' }];
+---
+<BaseLayout
+  title="Methodik & Transparenz"
+  description="Wie der Verzeichnis-Prototyp Daten einordnet: Qualifikationsstufen, geplante Prüfschritte, Umgang mit öffentlichen Registerdaten, Affiliate-Kennzeichnung und Opt-out."
+  jsonLd={[breadcrumbLd([{ name: 'Startseite', url: '/' }, ...crumbs], Astro.site)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow" style="color:var(--emerald-800)">Transparenz</span>
+      <h1>Methodik &amp; Transparenz</h1>
+      <p class="lead">Wie dieser Prototyp aufgebaut ist, welche Daten er enthält und welche Regeln für ein späteres Verzeichnis vorgesehen sind.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container prose">
+      <div class="note note-muster"><strong>Aktueller Stand: lokaler Prototyp.</strong> Alle 15 Profile sind Musterprofile (Beispieldaten – Prototyp, keine echte Person/Kanzlei). Es wurden keine realen Personen oder Büros aufgenommen und keine Registerdaten importiert.</div>
+
+      <h2>1. Datengrundlage des Prototyps</h2>
+      <ul>
+        <li>5 Pilotstädte mit allgemeinen Hinweisen zum Gebäudebestand und PLZ-Bereichen (Orientierung).</li>
+        <li>5 Anlässe mit Leistungsumfang, Checklisten und Fragen.</li>
+        <li>15 frei erfundene Musterprofile, je 3 pro Stadt, verteilt auf die drei Qualifikationsstufen.</li>
+        <li>Kontaktdaten der Musterprofile verwenden die reservierte Platzhalter-Domain <code>example.invalid</code> und gekennzeichnete Muster-Telefonnummern.</li>
+      </ul>
+
+      <h2>2. Qualifikationsstufen</h2>
+      <ul>{qualifikationen.map((q) => <li><strong>{q.label}:</strong> {q.beschreibung}</li>)}</ul>
+
+      <h2>3. Geplante Prüfschritte für echte Einträge</h2>
+      <ol>
+        <li>Quelle der Angabe dokumentieren (z. B. öffentliches Sachverständigenverzeichnis, Website des Anbieters, Selbstauskunft).</li>
+        <li>Öffentliche Bestellung im jeweiligen Sachgebiet über das <a href="https://svv.ihk.de/" rel="noopener" target="_blank">Sachverständigenverzeichnis der IHKs</a> abgleichen.</li>
+        <li>Bei Zertifizierungen: Zertifikat, Umfang und Gültigkeit prüfen.</li>
+        <li>Prüfdatum im Profil anzeigen.</li>
+        <li>Regelmäßige Aktualisierung und Korrekturmöglichkeit.</li>
+      </ol>
+
+      <h2>4. Öffentliche Registerdaten</h2>
+      <p>Ob und in welchem Umfang Daten aus öffentlichen Sachverständigenverzeichnissen übernommen werden dürfen, muss vor einem Livegang rechtlich geprüft werden. Bis dahin werden keine Registerdaten übernommen.</p>
+
+      <h2>5. Kostenangaben</h2>
+      <p>Kostenangaben im <a href="/kosten-rechner/">Kosten-Orientierungsrechner</a> und in den Ratgebern sind unverbindliche Orientierungswerte auf Basis eines vereinfachten Rechenmodells. Sie sind keine Marktstatistik und kein Angebot.</p>
+
+      <h2>6. Affiliate- und Werbekennzeichnung</h2>
+      <p>Derzeit enthält der Prototyp keine Affiliate-Links und keine Werbung. Falls später Empfehlungs- oder Partnerlinks eingebunden werden, sollen sie als „Anzeige“ bzw. „Affiliate-Link“ gekennzeichnet werden und die Reihenfolge der Einträge nicht verdeckt beeinflussen.</p>
+
+      <h2>7. Opt-out und Korrektur</h2>
+      <p>Geplant ist ein einfacher Prozess: Betroffene können die Entfernung oder Korrektur eines Eintrags formlos anfragen. Anfragen sollen geprüft und zeitnah umgesetzt werden; bis zur Klärung kann ein Eintrag ausgeblendet werden. Kontakt im Prototyp: platzhalter@example.invalid (Muster, nicht aktiv).</p>
+
+      <h2>8. Keine Rechtsberatung</h2>
+      <p>Die Inhalte dienen der allgemeinen Orientierung und ersetzen keine Rechts-, Steuer- oder Fachberatung im Einzelfall.</p>
+    </div>
+  </section>
+</BaseLayout>

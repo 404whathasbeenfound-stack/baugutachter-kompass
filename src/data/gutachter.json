@@ -1,0 +1,578 @@
+[
+  {
+    "slug": "muster-sachverstaendigenbuero-berlin-mitte",
+    "name": "Muster-Sachverständigenbüro Berlin-Mitte",
+    "stadt": "berlin",
+    "stadtteil": "Berlin-Mitte",
+    "qualifikation": "oeffentlich-bestellt",
+    "sachgebiet": "Schäden an Gebäuden (Muster-Sachgebiet)",
+    "bestellungsart": "Öffentlich bestellt und vereidigt (Musterangabe)",
+    "bestellungsbehoerde": "Bestellungsbehörde: Muster-Kammer (Platzhalter, kein realer Eintrag)",
+    "region": "Berlin-Mitte und Umgebung (Musterangabe)",
+    "anlaesse": [
+      "bauschaeden",
+      "schimmel-feuchtigkeit",
+      "hauskauf-check"
+    ],
+    "schwerpunkte": [
+      "Bauschäden",
+      "Feuchteschäden",
+      "Beweissicherung"
+    ],
+    "beschreibung": "Schwerpunkt laut Musterangabe: Dokumentation von Bauschäden und Feuchteschäden im Altbaubestand.",
+    "leistungen": [
+      "Ortstermin nach Vereinbarung (Muster)",
+      "Schriftlicher Bericht oder Gutachten (Muster)",
+      "Mündliche Erläuterung der Ergebnisse (Muster)"
+    ],
+    "kontakt": {
+      "telefon": "+49 (0) 30 0000000 (Muster)",
+      "email": "kontakt-sachverstaendigenbuero-berlin-mitte@example.invalid",
+      "website": "https://example.invalid/muster-sachverstaendigenbuero-berlin-mitte",
+      "adresse": "Musterstraße 1 (Muster), Berlin-Mitte"
+    },
+    "verifizierung": {
+      "status": "Musterprofil – nicht verifiziert",
+      "hinweis": "Nicht geprüft – Musterprofil. In einem echten Verzeichnis würde hier der Abgleich mit dem zuständigen Sachverständigenverzeichnis (z. B. svv.ihk.de) mit Datum dokumentiert.",
+      "stand": "Prototyp, keine Prüfung erfolgt"
+    },
+    "muster": true
+  },
+  {
+    "slug": "muster-baugutachten-berlin-prenzlauer-berg",
+    "name": "Muster-Baugutachten Berlin-Prenzlauer Berg",
+    "stadt": "berlin",
+    "stadtteil": "Berlin-Prenzlauer Berg",
+    "qualifikation": "zertifiziert",
+    "sachgebiet": "Bauqualität und Schäden an Gebäuden (Muster-Zertifizierungsumfang)",
+    "bestellungsart": "Personenzertifiziert nach DIN EN ISO/IEC 17024 (Musterangabe)",
+    "bestellungsbehoerde": "Zertifizierungsstelle: Muster-Zertifizierungsstelle (Platzhalter)",
+    "region": "Berlin-Prenzlauer Berg und Umgebung (Musterangabe)",
+    "anlaesse": [
+      "neubau-abnahme",
+      "bauschaeden"
+    ],
+    "schwerpunkte": [
+      "Neubau-Abnahme",
+      "Baubegleitung",
+      "Mängeldokumentation"
+    ],
+    "beschreibung": "Schwerpunkt laut Musterangabe: Abnahme von Neubauwohnungen und baubegleitende Qualitätskontrolle.",
+    "leistungen": [
+      "Ortstermin nach Vereinbarung (Muster)",
+      "Schriftlicher Bericht oder Gutachten (Muster)",
+      "Mündliche Erläuterung der Ergebnisse (Muster)"
+    ],
+    "kontakt": {
+      "telefon": "+49 (0) 30 0000000 (Muster)",
+      "email": "kontakt-baugutachten-berlin-prenzlauer-berg@example.invalid",
+      "website": "https://example.invalid/muster-baugutachten-berlin-prenzlauer-berg",
+      "adresse": "Musterstraße 2 (Muster), Berlin-Prenzlauer Berg"
+    },
+    "verifizierung": {
+      "status": "Musterprofil – nicht verifiziert",
+      "hinweis": "Nicht geprüft – Musterprofil. In einem echten Verzeichnis würde hier dokumentiert, ob Zertifikat, Gültigkeitsdauer und Sachgebiet beim Anbieter eingesehen wurden.",
+      "stand": "Prototyp, keine Prüfung erfolgt"
+    },
+    "muster": true
+  },
+  {
+    "slug": "muster-bausachverstaendige-berlin-charlottenburg",
+    "name": "Muster-Bausachverständige Berlin-Charlottenburg",
+    "stadt": "berlin",
+    "stadtteil": "Berlin-Charlottenburg",
+    "qualifikation": "frei",
+    "sachgebiet": "Bauschäden und Immobilienbewertung (Selbstangabe, Muster)",
+    "bestellungsart": "Freier Bausachverständiger, keine öffentliche Bestellung angegeben (Musterangabe)",
+    "bestellungsbehoerde": "Keine Bestellungsbehörde (freie Tätigkeit, Musterangabe)",
+    "region": "Berlin-Charlottenburg und Umgebung (Musterangabe)",
+    "anlaesse": [
+      "hauskauf-check",
+      "verkehrswert-erbe"
+    ],
+    "schwerpunkte": [
+      "Kaufberatung",
+      "Werteinschätzung",
+      "Altbau"
+    ],
+    "beschreibung": "Schwerpunkt laut Musterangabe: Kaufbegleitung bei Altbauwohnungen und Werteinschätzungen.",
+    "leistungen": [
+      "Ortstermin nach Vereinbarung (Muster)",
+      "Schriftlicher Bericht oder Gutachten (Muster)",
+      "Mündliche Erläuterung der Ergebnisse (Muster)"
+    ],
+    "kontakt": {
+      "telefon": "+49 (0) 30 0000000 (Muster)",
+      "email": "kontakt-bausachverstaendige-berlin-charlottenburg@example.invalid",
+      "website": "https://example.invalid/muster-bausachverstaendige-berlin-charlottenburg",
+      "adresse": "Musterstraße 3 (Muster), Berlin-Charlottenburg"
+    },
+    "verifizierung": {
+      "status": "Musterprofil – nicht verifiziert",
+      "hinweis": "Nicht geprüft – Musterprofil. In einem echten Verzeichnis würde hier dokumentiert, welche Nachweise (Ausbildung, Referenzen, Haftpflicht) vorgelegt wurden.",
+      "stand": "Prototyp, keine Prüfung erfolgt"
+    },
+    "muster": true
+  },
+  {
+    "slug": "muster-sachverstaendigenbuero-muenchen-schwabing",
+    "name": "Muster-Sachverständigenbüro München-Schwabing",
+    "stadt": "muenchen",
+    "stadtteil": "München-Schwabing",
+    "qualifikation": "oeffentlich-bestellt",
+    "sachgebiet": "Bewertung von bebauten und unbebauten Grundstücken (Muster-Sachgebiet)",
+    "bestellungsart": "Öffentlich bestellt und vereidigt (Musterangabe)",
+    "bestellungsbehoerde": "Bestellungsbehörde: Muster-Kammer (Platzhalter, kein realer Eintrag)",
+    "region": "München-Schwabing und Umgebung (Musterangabe)",
+    "anlaesse": [
+      "verkehrswert-erbe",
+      "hauskauf-check"
+    ],
+    "schwerpunkte": [
+      "Verkehrswertgutachten",
+      "Erbauseinandersetzung",
+      "Wohnungseigentum"
+    ],
+    "beschreibung": "Schwerpunkt laut Musterangabe: Verkehrswertgutachten für Wohnimmobilien, auch im Erbfall.",
+    "leistungen": [
+      "Ortstermin nach Vereinbarung (Muster)",
+      "Schriftlicher Bericht oder Gutachten (Muster)",
+      "Mündliche Erläuterung der Ergebnisse (Muster)"
+    ],
+    "kontakt": {
+      "telefon": "+49 (0) 89 0000000 (Muster)",
+      "email": "kontakt-sachverstaendigenbuero-muenchen-schwabing@example.invalid",
+      "website": "https://example.invalid/muster-sachverstaendigenbuero-muenchen-schwabing",
+      "adresse": "Musterstraße 4 (Muster), München-Schwabing"
+    },
+    "verifizierung": {
+      "status": "Musterprofil – nicht verifiziert",
+      "hinweis": "Nicht geprüft – Musterprofil. In einem echten Verzeichnis würde hier der Abgleich mit dem zuständigen Sachverständigenverzeichnis (z. B. svv.ihk.de) mit Datum dokumentiert.",
+      "stand": "Prototyp, keine Prüfung erfolgt"
+    },
+    "muster": true
+  },
+  {
+    "slug": "muster-baupruefung-muenchen-sendling",
+    "name": "Muster-Bauprüfung München-Sendling",
+    "stadt": "muenchen",
+    "stadtteil": "München-Sendling",
+    "qualifikation": "zertifiziert",
+    "sachgebiet": "Schäden an Gebäuden (Muster-Zertifizierungsumfang)",
+    "bestellungsart": "Personenzertifiziert nach DIN EN ISO/IEC 17024 (Musterangabe)",
+    "bestellungsbehoerde": "Zertifizierungsstelle: Muster-Zertifizierungsstelle (Platzhalter)",
+    "region": "München-Sendling und Umgebung (Musterangabe)",
+    "anlaesse": [
+      "schimmel-feuchtigkeit",
+      "bauschaeden",
+      "neubau-abnahme"
+    ],
+    "schwerpunkte": [
+      "Schimmel",
+      "Feuchtemessung",
+      "Bauschäden"
+    ],
+    "beschreibung": "Schwerpunkt laut Musterangabe: Ursachenklärung bei Schimmel und Feuchtigkeit.",
+    "leistungen": [
+      "Ortstermin nach Vereinbarung (Muster)",
+      "Schriftlicher Bericht oder Gutachten (Muster)",
+      "Mündliche Erläuterung der Ergebnisse (Muster)"
+    ],
+    "kontakt": {
+      "telefon": "+49 (0) 89 0000000 (Muster)",
+      "email": "kontakt-baupruefung-muenchen-sendling@example.invalid",
+      "website": "https://example.invalid/muster-baupruefung-muenchen-sendling",
+      "adresse": "Musterstraße 5 (Muster), München-Sendling"
+    },
+    "verifizierung": {
+      "status": "Musterprofil – nicht verifiziert",
+      "hinweis": "Nicht geprüft – Musterprofil. In einem echten Verzeichnis würde hier dokumentiert, ob Zertifikat, Gültigkeitsdauer und Sachgebiet beim Anbieter eingesehen wurden.",
+      "stand": "Prototyp, keine Prüfung erfolgt"
+    },
+    "muster": true
+  },
+  {
+    "slug": "muster-bausachverstaendiger-muenchen-haidhausen",
+    "name": "Muster-Bausachverständiger München-Haidhausen",
+    "stadt": "muenchen",
+    "stadtteil": "München-Haidhausen",
+    "qualifikation": "frei",
+    "sachgebiet": "Baubegleitung und Kaufberatung (Selbstangabe, Muster)",
+    "bestellungsart": "Freier Bausachverständiger, keine öffentliche Bestellung angegeben (Musterangabe)",
+    "bestellungsbehoerde": "Keine Bestellungsbehörde (freie Tätigkeit, Musterangabe)",
+    "region": "München-Haidhausen und Umgebung (Musterangabe)",
+    "anlaesse": [
+      "hauskauf-check",
+      "neubau-abnahme"
+    ],
+    "schwerpunkte": [
+      "Hauskauf-Check",
+      "Neubau-Abnahme",
+      "Reihenhäuser"
+    ],
+    "beschreibung": "Schwerpunkt laut Musterangabe: Begleitung von Käufern bei Besichtigungen und Abnahmen.",
+    "leistungen": [
+      "Ortstermin nach Vereinbarung (Muster)",
+      "Schriftlicher Bericht oder Gutachten (Muster)",
+      "Mündliche Erläuterung der Ergebnisse (Muster)"
+    ],
+    "kontakt": {
+      "telefon": "+49 (0) 89 0000000 (Muster)",
+      "email": "kontakt-bausachverstaendiger-muenchen-haidhausen@example.invalid",
+      "website": "https://example.invalid/muster-bausachverstaendiger-muenchen-haidhausen",
+      "adresse": "Musterstraße 6 (Muster), München-Haidhausen"
+    },
+    "verifizierung": {
+      "status": "Musterprofil – nicht verifiziert",
+      "hinweis": "Nicht geprüft – Musterprofil. In einem echten Verzeichnis würde hier dokumentiert, welche Nachweise (Ausbildung, Referenzen, Haftpflicht) vorgelegt wurden.",
+      "stand": "Prototyp, keine Prüfung erfolgt"
+    },
+    "muster": true
+  },
+  {
+    "slug": "muster-sachverstaendigenbuero-hamburg-eimsbuettel",
+    "name": "Muster-Sachverständigenbüro Hamburg-Eimsbüttel",
+    "stadt": "hamburg",
+    "stadtteil": "Hamburg-Eimsbüttel",
+    "qualifikation": "oeffentlich-bestellt",
+    "sachgebiet": "Schäden an Gebäuden – Schwerpunkt Feuchte und Abdichtung (Muster-Sachgebiet)",
+    "bestellungsart": "Öffentlich bestellt und vereidigt (Musterangabe)",
+    "bestellungsbehoerde": "Bestellungsbehörde: Muster-Kammer (Platzhalter, kein realer Eintrag)",
+    "region": "Hamburg-Eimsbüttel und Umgebung (Musterangabe)",
+    "anlaesse": [
+      "schimmel-feuchtigkeit",
+      "bauschaeden"
+    ],
+    "schwerpunkte": [
+      "Kellerfeuchte",
+      "Abdichtung",
+      "Schimmel"
+    ],
+    "beschreibung": "Schwerpunkt laut Musterangabe: Feuchteschäden in Kellern und Abdichtungsfragen.",
+    "leistungen": [
+      "Ortstermin nach Vereinbarung (Muster)",
+      "Schriftlicher Bericht oder Gutachten (Muster)",
+      "Mündliche Erläuterung der Ergebnisse (Muster)"
+    ],
+    "kontakt": {
+      "telefon": "+49 (0) 40 0000000 (Muster)",
+      "email": "kontakt-sachverstaendigenbuero-hamburg-eimsbuettel@example.invalid",
+      "website": "https://example.invalid/muster-sachverstaendigenbuero-hamburg-eimsbuettel",
+      "adresse": "Musterstraße 7 (Muster), Hamburg-Eimsbüttel"
+    },
+    "verifizierung": {
+      "status": "Musterprofil – nicht verifiziert",
+      "hinweis": "Nicht geprüft – Musterprofil. In einem echten Verzeichnis würde hier der Abgleich mit dem zuständigen Sachverständigenverzeichnis (z. B. svv.ihk.de) mit Datum dokumentiert.",
+      "stand": "Prototyp, keine Prüfung erfolgt"
+    },
+    "muster": true
+  },
+  {
+    "slug": "muster-gebaeudecheck-hamburg-altona",
+    "name": "Muster-Gebäudecheck Hamburg-Altona",
+    "stadt": "hamburg",
+    "stadtteil": "Hamburg-Altona",
+    "qualifikation": "zertifiziert",
+    "sachgebiet": "Immobilienbewertung (Muster-Zertifizierungsumfang)",
+    "bestellungsart": "Personenzertifiziert nach DIN EN ISO/IEC 17024 (Musterangabe)",
+    "bestellungsbehoerde": "Zertifizierungsstelle: Muster-Zertifizierungsstelle (Platzhalter)",
+    "region": "Hamburg-Altona und Umgebung (Musterangabe)",
+    "anlaesse": [
+      "verkehrswert-erbe",
+      "hauskauf-check"
+    ],
+    "schwerpunkte": [
+      "Verkehrswert",
+      "Kurzgutachten",
+      "Kaufberatung"
+    ],
+    "beschreibung": "Schwerpunkt laut Musterangabe: Bewertung von Eigentumswohnungen und Einfamilienhäusern.",
+    "leistungen": [
+      "Ortstermin nach Vereinbarung (Muster)",
+      "Schriftlicher Bericht oder Gutachten (Muster)",
+      "Mündliche Erläuterung der Ergebnisse (Muster)"
+    ],
+    "kontakt": {
+      "telefon": "+49 (0) 40 0000000 (Muster)",
+      "email": "kontakt-gebaeudecheck-hamburg-altona@example.invalid",
+      "website": "https://example.invalid/muster-gebaeudecheck-hamburg-altona",
+      "adresse": "Musterstraße 8 (Muster), Hamburg-Altona"
+    },
+    "verifizierung": {
+      "status": "Musterprofil – nicht verifiziert",
+      "hinweis": "Nicht geprüft – Musterprofil. In einem echten Verzeichnis würde hier dokumentiert, ob Zertifikat, Gültigkeitsdauer und Sachgebiet beim Anbieter eingesehen wurden.",
+      "stand": "Prototyp, keine Prüfung erfolgt"
+    },
+    "muster": true
+  },
+  {
+    "slug": "muster-bausachverstaendige-hamburg-wandsbek",
+    "name": "Muster-Bausachverständige Hamburg-Wandsbek",
+    "stadt": "hamburg",
+    "stadtteil": "Hamburg-Wandsbek",
+    "qualifikation": "frei",
+    "sachgebiet": "Neubau-Abnahme und Bauschäden (Selbstangabe, Muster)",
+    "bestellungsart": "Freier Bausachverständiger, keine öffentliche Bestellung angegeben (Musterangabe)",
+    "bestellungsbehoerde": "Keine Bestellungsbehörde (freie Tätigkeit, Musterangabe)",
+    "region": "Hamburg-Wandsbek und Umgebung (Musterangabe)",
+    "anlaesse": [
+      "neubau-abnahme",
+      "bauschaeden",
+      "hauskauf-check"
+    ],
+    "schwerpunkte": [
+      "Neubau-Abnahme",
+      "Mängellisten",
+      "Kaufberatung"
+    ],
+    "beschreibung": "Schwerpunkt laut Musterangabe: Abnahmebegleitung bei Neubauten und Prüfung vor dem Kauf.",
+    "leistungen": [
+      "Ortstermin nach Vereinbarung (Muster)",
+      "Schriftlicher Bericht oder Gutachten (Muster)",
+      "Mündliche Erläuterung der Ergebnisse (Muster)"
+    ],
+    "kontakt": {
+      "telefon": "+49 (0) 40 0000000 (Muster)",
+      "email": "kontakt-bausachverstaendige-hamburg-wandsbek@example.invalid",
+      "website": "https://example.invalid/muster-bausachverstaendige-hamburg-wandsbek",
+      "adresse": "Musterstraße 9 (Muster), Hamburg-Wandsbek"
+    },
+    "verifizierung": {
+      "status": "Musterprofil – nicht verifiziert",
+      "hinweis": "Nicht geprüft – Musterprofil. In einem echten Verzeichnis würde hier dokumentiert, welche Nachweise (Ausbildung, Referenzen, Haftpflicht) vorgelegt wurden.",
+      "stand": "Prototyp, keine Prüfung erfolgt"
+    },
+    "muster": true
+  },
+  {
+    "slug": "muster-sachverstaendigenbuero-koeln-innenstadt",
+    "name": "Muster-Sachverständigenbüro Köln-Innenstadt",
+    "stadt": "koeln",
+    "stadtteil": "Köln-Innenstadt",
+    "qualifikation": "oeffentlich-bestellt",
+    "sachgebiet": "Schäden an Gebäuden (Muster-Sachgebiet)",
+    "bestellungsart": "Öffentlich bestellt und vereidigt (Musterangabe)",
+    "bestellungsbehoerde": "Bestellungsbehörde: Muster-Kammer (Platzhalter, kein realer Eintrag)",
+    "region": "Köln-Innenstadt und Umgebung (Musterangabe)",
+    "anlaesse": [
+      "bauschaeden",
+      "hauskauf-check",
+      "neubau-abnahme"
+    ],
+    "schwerpunkte": [
+      "Bauschäden",
+      "Altbau",
+      "Abnahme"
+    ],
+    "beschreibung": "Schwerpunkt laut Musterangabe: Bauschäden und Mängel an Alt- und Umbauten.",
+    "leistungen": [
+      "Ortstermin nach Vereinbarung (Muster)",
+      "Schriftlicher Bericht oder Gutachten (Muster)",
+      "Mündliche Erläuterung der Ergebnisse (Muster)"
+    ],
+    "kontakt": {
+      "telefon": "+49 (0) 221 0000000 (Muster)",
+      "email": "kontakt-sachverstaendigenbuero-koeln-innenstadt@example.invalid",
+      "website": "https://example.invalid/muster-sachverstaendigenbuero-koeln-innenstadt",
+      "adresse": "Musterstraße 10 (Muster), Köln-Innenstadt"
+    },
+    "verifizierung": {
+      "status": "Musterprofil – nicht verifiziert",
+      "hinweis": "Nicht geprüft – Musterprofil. In einem echten Verzeichnis würde hier der Abgleich mit dem zuständigen Sachverständigenverzeichnis (z. B. svv.ihk.de) mit Datum dokumentiert.",
+      "stand": "Prototyp, keine Prüfung erfolgt"
+    },
+    "muster": true
+  },
+  {
+    "slug": "muster-baudiagnostik-koeln-ehrenfeld",
+    "name": "Muster-Baudiagnostik Köln-Ehrenfeld",
+    "stadt": "koeln",
+    "stadtteil": "Köln-Ehrenfeld",
+    "qualifikation": "zertifiziert",
+    "sachgebiet": "Schäden an Gebäuden – Schwerpunkt Feuchte (Muster-Zertifizierungsumfang)",
+    "bestellungsart": "Personenzertifiziert nach DIN EN ISO/IEC 17024 (Musterangabe)",
+    "bestellungsbehoerde": "Zertifizierungsstelle: Muster-Zertifizierungsstelle (Platzhalter)",
+    "region": "Köln-Ehrenfeld und Umgebung (Musterangabe)",
+    "anlaesse": [
+      "schimmel-feuchtigkeit",
+      "bauschaeden"
+    ],
+    "schwerpunkte": [
+      "Schimmel",
+      "Feuchtediagnostik",
+      "Starkregenschäden"
+    ],
+    "beschreibung": "Schwerpunkt laut Musterangabe: Diagnostik bei Schimmel, Feuchte und Wasserschäden.",
+    "leistungen": [
+      "Ortstermin nach Vereinbarung (Muster)",
+      "Schriftlicher Bericht oder Gutachten (Muster)",
+      "Mündliche Erläuterung der Ergebnisse (Muster)"
+    ],
+    "kontakt": {
+      "telefon": "+49 (0) 221 0000000 (Muster)",
+      "email": "kontakt-baudiagnostik-koeln-ehrenfeld@example.invalid",
+      "website": "https://example.invalid/muster-baudiagnostik-koeln-ehrenfeld",
+      "adresse": "Musterstraße 11 (Muster), Köln-Ehrenfeld"
+    },
+    "verifizierung": {
+      "status": "Musterprofil – nicht verifiziert",
+      "hinweis": "Nicht geprüft – Musterprofil. In einem echten Verzeichnis würde hier dokumentiert, ob Zertifikat, Gültigkeitsdauer und Sachgebiet beim Anbieter eingesehen wurden.",
+      "stand": "Prototyp, keine Prüfung erfolgt"
+    },
+    "muster": true
+  },
+  {
+    "slug": "muster-bausachverstaendiger-koeln-lindenthal",
+    "name": "Muster-Bausachverständiger Köln-Lindenthal",
+    "stadt": "koeln",
+    "stadtteil": "Köln-Lindenthal",
+    "qualifikation": "frei",
+    "sachgebiet": "Immobilienbewertung und Kaufberatung (Selbstangabe, Muster)",
+    "bestellungsart": "Freier Bausachverständiger, keine öffentliche Bestellung angegeben (Musterangabe)",
+    "bestellungsbehoerde": "Keine Bestellungsbehörde (freie Tätigkeit, Musterangabe)",
+    "region": "Köln-Lindenthal und Umgebung (Musterangabe)",
+    "anlaesse": [
+      "verkehrswert-erbe",
+      "hauskauf-check",
+      "schimmel-feuchtigkeit"
+    ],
+    "schwerpunkte": [
+      "Erbe",
+      "Werteinschätzung",
+      "Altbau"
+    ],
+    "beschreibung": "Schwerpunkt laut Musterangabe: Werteinschätzungen im Erbfall und Kaufberatung bei Altbauten.",
+    "leistungen": [
+      "Ortstermin nach Vereinbarung (Muster)",
+      "Schriftlicher Bericht oder Gutachten (Muster)",
+      "Mündliche Erläuterung der Ergebnisse (Muster)"
+    ],
+    "kontakt": {
+      "telefon": "+49 (0) 221 0000000 (Muster)",
+      "email": "kontakt-bausachverstaendiger-koeln-lindenthal@example.invalid",
+      "website": "https://example.invalid/muster-bausachverstaendiger-koeln-lindenthal",
+      "adresse": "Musterstraße 12 (Muster), Köln-Lindenthal"
+    },
+    "verifizierung": {
+      "status": "Musterprofil – nicht verifiziert",
+      "hinweis": "Nicht geprüft – Musterprofil. In einem echten Verzeichnis würde hier dokumentiert, welche Nachweise (Ausbildung, Referenzen, Haftpflicht) vorgelegt wurden.",
+      "stand": "Prototyp, keine Prüfung erfolgt"
+    },
+    "muster": true
+  },
+  {
+    "slug": "muster-sachverstaendigenbuero-frankfurt-innenstadt",
+    "name": "Muster-Sachverständigenbüro Frankfurt-Innenstadt",
+    "stadt": "frankfurt",
+    "stadtteil": "Frankfurt-Innenstadt",
+    "qualifikation": "oeffentlich-bestellt",
+    "sachgebiet": "Bewertung von bebauten und unbebauten Grundstücken (Muster-Sachgebiet)",
+    "bestellungsart": "Öffentlich bestellt und vereidigt (Musterangabe)",
+    "bestellungsbehoerde": "Bestellungsbehörde: Muster-Kammer (Platzhalter, kein realer Eintrag)",
+    "region": "Frankfurt-Innenstadt und Umgebung (Musterangabe)",
+    "anlaesse": [
+      "verkehrswert-erbe",
+      "bauschaeden"
+    ],
+    "schwerpunkte": [
+      "Verkehrswertgutachten",
+      "Erbe",
+      "Eigentumswohnungen"
+    ],
+    "beschreibung": "Schwerpunkt laut Musterangabe: Verkehrswertgutachten für Eigentumswohnungen und Mehrfamilienhäuser.",
+    "leistungen": [
+      "Ortstermin nach Vereinbarung (Muster)",
+      "Schriftlicher Bericht oder Gutachten (Muster)",
+      "Mündliche Erläuterung der Ergebnisse (Muster)"
+    ],
+    "kontakt": {
+      "telefon": "+49 (0) 69 0000000 (Muster)",
+      "email": "kontakt-sachverstaendigenbuero-frankfurt-innenstadt@example.invalid",
+      "website": "https://example.invalid/muster-sachverstaendigenbuero-frankfurt-innenstadt",
+      "adresse": "Musterstraße 13 (Muster), Frankfurt-Innenstadt"
+    },
+    "verifizierung": {
+      "status": "Musterprofil – nicht verifiziert",
+      "hinweis": "Nicht geprüft – Musterprofil. In einem echten Verzeichnis würde hier der Abgleich mit dem zuständigen Sachverständigenverzeichnis (z. B. svv.ihk.de) mit Datum dokumentiert.",
+      "stand": "Prototyp, keine Prüfung erfolgt"
+    },
+    "muster": true
+  },
+  {
+    "slug": "muster-bauanalyse-frankfurt-sachsenhausen",
+    "name": "Muster-Bauanalyse Frankfurt-Sachsenhausen",
+    "stadt": "frankfurt",
+    "stadtteil": "Frankfurt-Sachsenhausen",
+    "qualifikation": "zertifiziert",
+    "sachgebiet": "Bauqualität (Muster-Zertifizierungsumfang)",
+    "bestellungsart": "Personenzertifiziert nach DIN EN ISO/IEC 17024 (Musterangabe)",
+    "bestellungsbehoerde": "Zertifizierungsstelle: Muster-Zertifizierungsstelle (Platzhalter)",
+    "region": "Frankfurt-Sachsenhausen und Umgebung (Musterangabe)",
+    "anlaesse": [
+      "neubau-abnahme",
+      "hauskauf-check"
+    ],
+    "schwerpunkte": [
+      "Neubau-Abnahme",
+      "Baubegleitung",
+      "Dachgeschossausbau"
+    ],
+    "beschreibung": "Schwerpunkt laut Musterangabe: Abnahme und Baubegleitung bei Neubauten und Ausbauten.",
+    "leistungen": [
+      "Ortstermin nach Vereinbarung (Muster)",
+      "Schriftlicher Bericht oder Gutachten (Muster)",
+      "Mündliche Erläuterung der Ergebnisse (Muster)"
+    ],
+    "kontakt": {
+      "telefon": "+49 (0) 69 0000000 (Muster)",
+      "email": "kontakt-bauanalyse-frankfurt-sachsenhausen@example.invalid",
+      "website": "https://example.invalid/muster-bauanalyse-frankfurt-sachsenhausen",
+      "adresse": "Musterstraße 14 (Muster), Frankfurt-Sachsenhausen"
+    },
+    "verifizierung": {
+      "status": "Musterprofil – nicht verifiziert",
+      "hinweis": "Nicht geprüft – Musterprofil. In einem echten Verzeichnis würde hier dokumentiert, ob Zertifikat, Gültigkeitsdauer und Sachgebiet beim Anbieter eingesehen wurden.",
+      "stand": "Prototyp, keine Prüfung erfolgt"
+    },
+    "muster": true
+  },
+  {
+    "slug": "muster-bausachverstaendige-frankfurt-bornheim",
+    "name": "Muster-Bausachverständige Frankfurt-Bornheim",
+    "stadt": "frankfurt",
+    "stadtteil": "Frankfurt-Bornheim",
+    "qualifikation": "frei",
+    "sachgebiet": "Schimmel, Feuchte und Kaufberatung (Selbstangabe, Muster)",
+    "bestellungsart": "Freier Bausachverständiger, keine öffentliche Bestellung angegeben (Musterangabe)",
+    "bestellungsbehoerde": "Keine Bestellungsbehörde (freie Tätigkeit, Musterangabe)",
+    "region": "Frankfurt-Bornheim und Umgebung (Musterangabe)",
+    "anlaesse": [
+      "schimmel-feuchtigkeit",
+      "hauskauf-check",
+      "bauschaeden"
+    ],
+    "schwerpunkte": [
+      "Schimmel",
+      "Feuchte",
+      "Hauskauf-Check"
+    ],
+    "beschreibung": "Schwerpunkt laut Musterangabe: Einschätzung von Schimmel- und Feuchteschäden sowie Kaufberatung.",
+    "leistungen": [
+      "Ortstermin nach Vereinbarung (Muster)",
+      "Schriftlicher Bericht oder Gutachten (Muster)",
+      "Mündliche Erläuterung der Ergebnisse (Muster)"
+    ],
+    "kontakt": {
+      "telefon": "+49 (0) 69 0000000 (Muster)",
+      "email": "kontakt-bausachverstaendige-frankfurt-bornheim@example.invalid",
+      "website": "https://example.invalid/muster-bausachverstaendige-frankfurt-bornheim",
+      "adresse": "Musterstraße 15 (Muster), Frankfurt-Bornheim"
+    },
+    "verifizierung": {
+      "status": "Musterprofil – nicht verifiziert",
+      "hinweis": "Nicht geprüft – Musterprofil. In einem echten Verzeichnis würde hier dokumentiert, welche Nachweise (Ausbildung, Referenzen, Haftpflicht) vorgelegt wurden.",
+      "stand": "Prototyp, keine Prüfung erfolgt"
+    },
+    "muster": true
+  }
+]

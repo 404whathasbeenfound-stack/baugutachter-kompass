@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { breadcrumbLd } from '../lib/data';
+const crumbs = [{ name: 'Für Gutachter', url: '/fuer-gutachter/' }];
+---
+<BaseLayout
+  title="Für Gutachter: Profil aufnehmen oder aktualisieren"
+  description="Informationen für Baugutachter und Bausachverständige: geplante kostenlose Profilaufnahme, Aktualisierung, spätere Featured-Platzierungen und Transparenzregeln. Prototyp."
+  jsonLd={[breadcrumbLd([{ name: 'Startseite', url: '/' }, ...crumbs], Astro.site)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow" style="color:var(--emerald-800)">Für Baugutachter &amp; Bausachverständige</span>
+      <h1>Für Gutachter</h1>
+      <p class="lead">Informationen für Sachverständige, die in einem späteren Verzeichnis erscheinen möchten. Im lokalen Prototyp ist keine Anmeldung und keine Kontaktaufnahme möglich.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container with-aside">
+      <div class="prose">
+        <div class="note note-amber"><strong>Entwurf / Platzhalter:</strong> Diese Seite beschreibt geplante Funktionen. Es gibt derzeit kein Kontaktformular, keine Anmeldung und keine kostenpflichtigen Angebote.</div>
+
+        <h2>Geplant: kostenlose Profilaufnahme und Aktualisierung</h2>
+        <p>Für ein späteres Verzeichnis ist vorgesehen, dass Sachverständige ihre Angaben kostenlos aufnehmen oder korrigieren lassen können. Dazu gehören etwa Sachgebiet, Qualifikation, Region und Schwerpunkte.</p>
+
+        <h2>Welche Angaben ein Profil enthalten soll</h2>
+        <ul>
+          <li>Name des Büros bzw. der Person (nur mit Zustimmung oder aus öffentlich zugänglichen Registern, nach rechtlicher Prüfung)</li>
+          <li>Sachgebiet und Bestellungsart bzw. Qualifikation</li>
+          <li>Region und Anlässe</li>
+          <li>Website und Kontaktmöglichkeit</li>
+          <li>Prüfstatus mit Datum der letzten Prüfung</li>
+        </ul>
+
+        <h2>Spätere Featured-Platzierungen</h2>
+        <p>Für die Zukunft sind hervorgehobene Platzierungen denkbar. Falls solche Angebote eingeführt werden, sollen sie klar als „Anzeige“ bzw. „Hervorgehoben“ gekennzeichnet werden und die neutrale Darstellung der Qualifikationsstufen nicht beeinflussen.</p>
+
+        <h2>Transparenzregeln (geplant)</h2>
+        <ul class="checklist">
+          <li>Bezahlte Platzierungen werden sichtbar gekennzeichnet.</li>
+          <li>Qualifikationsangaben werden nur mit Quelle und Prüfdatum dargestellt.</li>
+          <li>Es werden keine Bewertungen oder Erfahrungsberichte erfunden.</li>
+          <li>Ein Opt-out bzw. eine Korrektur von Angaben soll einfach möglich sein (siehe <a href="/methodik/">Methodik</a>).</li>
+        </ul>
+      </div>
+      <aside>
+        <div class="aside-box">
+          <h2>Kontakt</h2>
+          <p style="font-size:.92rem">Platzhalter: kontakt@example.invalid (Muster) – im Prototyp deaktiviert.</p>
+          <button class="btn" type="button" disabled aria-disabled="true" style="width:100%">Profil melden (Demo – deaktiviert)</button>
+        </div>
+        <div class="aside-box">
+          <h2>Mehr erfahren</h2>
+          <ul><li><a href="/methodik/">Methodik &amp; Transparenz</a></li><li><a href="/datenschutz/">Datenschutz (Entwurf)</a></li></ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

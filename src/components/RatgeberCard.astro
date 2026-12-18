@@ -1,0 +1,11 @@
+---
+import { ratgeberUrl } from '../lib/data';
+interface Props { id: string; title: string; teaser: string; readingTime?: string }
+const { id, title, teaser, readingTime } = Astro.props;
+---
+<article class="card">
+  <span class="badge badge-emerald" style="align-self:flex-start">Ratgeber</span>
+  <h3><a href={ratgeberUrl(id)}>{title}</a></h3>
+  <p>{teaser}</p>
+  <div class="card-foot">{readingTime && <span style="color:var(--slate-600);font-weight:500">{readingTime} · </span>}<a href={ratgeberUrl(id)}>Weiterlesen →</a></div>
+</article>

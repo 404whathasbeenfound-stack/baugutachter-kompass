@@ -1,0 +1,214 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProfileCard from '../components/ProfileCard.astro';
+import RatgeberCard from '../components/RatgeberCard.astro';
+import Faq from '../components/Faq.astro';
+import { staedte, anlaesse, gutachter, qualifikationen, gutachterByStadt, faqLd } from '../lib/data';
+
+const ratgeber = (await getCollection('ratgeber')).sort((a, b) => a.data.order - b.data.order);
+const faq = [
+  { q: 'Woran erkenne ich einen qualifizierten Baugutachter?', a: 'Achten Sie auf die Art der Qualifikation: öffentlich bestellt und vereidigt (z. B. durch IHK oder HWK), personenzertifiziert nach DIN EN ISO/IEC 17024 oder freier Bausachverständiger. Lassen Sie sich Nachweise zeigen und prüfen Sie, ob das Sachgebiet zu Ihrem Anlass passt.' },
+  { q: 'Was kostet ein Baugutachter?', a: 'Das hängt von Anlass, Objektart, Umfang und Art des Berichts ab. Unser Kosten-Orientierungsrechner zeigt unverbindliche Orientierungswerte; ein verbindliches Angebot erhalten Sie nur vom jeweiligen Anbieter.' },
+  { q: 'Sind die Einträge auf dieser Seite echt?', a: 'Nein. Diese Website ist ein lokaler Prototyp. Alle Profile sind Musterprofile mit Beispieldaten und stellen keine echten Personen oder Kanzleien dar.' },
+];
+const icons: Record<string, string> = { kauf: '🔑', neubau: '🏗️', feuchte: '💧', schaden: '🧱', wert: '📄' };
+---
+<BaseLayout
+  title="Baugutachter & Bausachverständige finden – nach Stadt, Anlass & Qualifikation"
+  description="Verzeichnis-Prototyp für Baugutachter und Bausachverständige: Pilotstädte Berlin, München, Hamburg, Köln und Frankfurt, Anlässe, Qualifikationsvergleich und Kosten-Orientierungsrechner. Nur Musterdaten."
+  jsonLd={[faqLd(faq)]}
+>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Unabhängig orientieren · Prototyp mit Musterdaten</span>
+      <h1>Baugutachter und Bausachverständige gezielt finden</h1>
+      <p class="lead">Filtern Sie nach Stadt, Anlass und Qualifikation – und verstehen Sie vor der Beauftragung, was öffentliche Bestellung, Zertifizierung und freie Sachverständige unterscheidet.</p>
+      <ul class="hero-points">
+        <li>5 Pilotstädte</li>
+        <li>5 typische Anlässe</li>
+        <li>3 Qualifikationsstufen im Vergleich</li>
+        <li>Kosten-Orientierungsrechner</li>
+      </ul>
+
+      <form class="filter-panel" id="quick-filter" aria-labelledby="qf-title">
+        <h2 id="qf-title" style="font-size:1.1rem">Schnellfilter</h2>
+        <div class="filter-grid">
+          <div class="field">
+            <label for="qf-stadt">Stadt</label>
+            <select id="qf-stadt" name="stadt">
+              <option value="">Alle Pilotstädte</option>
+              {staedte.map((s) => <option value={s.slug}>{s.name}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="qf-anlass">Anlass</label>
+            <select id="qf-anlass" name="anlass">
+              <option value="">Alle Anlässe</option>
+              {anlaesse.map((a) => <option value={a.slug}>{a.name}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="qf-qual">Qualifikation</label>
+            <select id="qf-qual" name="qualifikation">
+              <option value="">Alle Qualifikationen</option>
+              {qualifikationen.map((q) => <option value={q.key}>{q.label}</option>)}
+            </select>
+          </div>
+          <button class="btn btn-secondary" type="reset">Zurücksetzen</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="preview-title">
+    <div class="container">
+      <div class="filter-status">
+        <p id="preview-title" style="margin:0" aria-live="polite"><strong id="qf-count">{gutachter.length}</strong> <span id="qf-count-label">Musterprofile im Prototyp</span></p>
+        <div class="filter-links" id="qf-links">
+          <a href="/stadt/berlin/">Alle Stadt-Seiten ansehen</a>
+        </div>
+      </div>
+      <div class="grid grid-3" id="qf-results">
+        {gutachter.map((g) => <ProfileCard g={g} />)}
+      </div>
+      <p class="empty-state" id="qf-empty" hidden>Keine Musterprofile für diese Kombination. Setzen Sie einen Filter zurück oder wählen Sie eine andere Stadt.</p>
+      <p class="note note-muster" style="margin-top:1rem"><strong>Hinweis:</strong> Alle angezeigten Einträge sind Musterprofile (Beispieldaten – Prototyp, keine echte Person/Kanzlei). Sie dienen nur der Darstellung der Verzeichnisstruktur.</p>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="qual-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="qual-title">Qualifikation im Vergleich: drei Stufen</h2>
+          <p>Die Bezeichnung „Sachverständiger“ ist nicht allgemein geschützt. Deshalb lohnt ein Blick darauf, welche Qualifikation tatsächlich vorliegt.</p>
+        </div>
+        <a href="/ratgeber/oeffentlich-bestellt-vs-freier-baugutachter/">Ratgeber: öffentlich bestellt vs. frei →</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Qualifikation</th><th scope="col">Was bedeutet das?</th><th scope="col">Wie lässt sich das prüfen?</th><th scope="col">Einordnung</th></tr>
+          </thead>
+          <tbody>
+            {qualifikationen.map((q) => (
+              <tr>
+                <th scope="row"><span class={`badge badge-${q.badge}`}>{q.label}</span></th>
+                <td>{q.beschreibung}</td>
+                <td>{q.pruefung}</td>
+                <td>{q.geeignet}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:.8rem;font-size:.9rem">Öffentlich bestellte Sachverständige können Sie im <a href="https://svv.ihk.de/" rel="noopener" target="_blank">Sachverständigenverzeichnis der IHKs</a> recherchieren.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cities-title">
+    <div class="container">
+      <div class="section-head"><div><h2 id="cities-title">Pilotstädte</h2><p>Jede Stadt-Seite enthält lokale Hinweise zum Gebäudebestand, Filter und Musterprofile.</p></div></div>
+      <div class="grid grid-5">
+        {staedte.map((s) => (
+          <a class="card card-link city-card" href={`/stadt/${s.slug}/`}>
+            <h3>{s.name}</h3>
+            <span class="plz">PLZ {s.plz}</span>
+            <p>{s.kurz}</p>
+            <div class="card-foot">{gutachterByStadt(s.slug).length} Musterprofile →</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="anlass-title">
+    <div class="container">
+      <div class="section-head"><div><h2 id="anlass-title">Nach Anlass suchen</h2><p>Je nach Anlass unterscheiden sich Leistungsumfang, Unterlagen und Fragen an den Gutachter.</p></div></div>
+      <div class="grid grid-5">
+        {anlaesse.map((a) => (
+          <a class="card card-link" href={`/anlass/${a.slug}/`}>
+            <span class="card-icon" aria-hidden="true">{icons[a.icon] ?? '•'}</span>
+            <h3>{a.name}</h3>
+            <p>{a.teaser}</p>
+            <div class="card-foot">Zum Anlass →</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="calc-title">
+    <div class="container">
+      <div class="teaser-band">
+        <div>
+          <h2 id="calc-title">Was könnte ein Gutachten kosten?</h2>
+          <p>Der Kosten-Orientierungsrechner kombiniert Objektart, Anlass und Wohnfläche bzw. Umfang zu einer unverbindlichen Orientierungsspanne. Er ersetzt kein Angebot.</p>
+        </div>
+        <a class="btn btn-primary" href="/kosten-rechner/">Kosten-Rechner öffnen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="ratgeber-title">
+    <div class="container">
+      <div class="section-head"><div><h2 id="ratgeber-title">Ratgeber</h2><p>Verständliche Orientierung zu Kosten, Qualifikation, Abnahme, Feuchte und Bewertung.</p></div><a href="/ratgeber/">Alle Ratgeber →</a></div>
+      <div class="grid grid-4">
+        {ratgeber.slice(0, 4).map((r) => <RatgeberCard id={r.id} title={r.data.title} teaser={r.data.teaser} readingTime={r.data.readingTime} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <Faq faq={faq} />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('quick-filter') as HTMLFormElement | null;
+  const stadtSel = document.getElementById('qf-stadt') as HTMLSelectElement | null;
+  const anlassSel = document.getElementById('qf-anlass') as HTMLSelectElement | null;
+  const qualSel = document.getElementById('qf-qual') as HTMLSelectElement | null;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#qf-results [data-profile]'));
+  const count = document.getElementById('qf-count');
+  const empty = document.getElementById('qf-empty');
+  const links = document.getElementById('qf-links');
+  const cities: Record<string, string> = { berlin: 'Berlin', muenchen: 'München', hamburg: 'Hamburg', koeln: 'Köln', frankfurt: 'Frankfurt' };
+
+  function apply() {
+    const s = stadtSel?.value ?? '';
+    const a = anlassSel?.value ?? '';
+    const q = qualSel?.value ?? '';
+    let visible = 0;
+    for (const c of cards) {
+      const ok = (!s || c.dataset.stadt === s)
+        && (!a || (c.dataset.anlaesse ?? '').split(' ').includes(a))
+        && (!q || c.dataset.qualifikation === q);
+      c.hidden = !ok;
+      if (ok) visible++;
+    }
+    if (count) count.textContent = String(visible);
+    if (empty) empty.hidden = visible !== 0;
+    if (links) {
+      const params = new URLSearchParams();
+      if (a) params.set('anlass', a);
+      if (q) params.set('qualifikation', q);
+      const qs = params.toString() ? '?' + params.toString() : '';
+      links.innerHTML = '';
+      const targets = s ? [s] : Object.keys(cities);
+      for (const t of targets) {
+        const link = document.createElement('a');
+        link.href = '/stadt/' + t + '/' + qs;
+        link.textContent = s ? 'Zur Stadt-Seite ' + cities[t] + ' →' : cities[t];
+        links.appendChild(link);
+      }
+    }
+  }
+  form?.addEventListener('change', apply);
+  form?.addEventListener('reset', () => setTimeout(apply, 0));
+  form?.addEventListener('submit', (e) => e.preventDefault());
+  apply();
+</script>

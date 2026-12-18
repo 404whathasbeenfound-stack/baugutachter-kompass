@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RatgeberCard from '../../components/RatgeberCard.astro';
+import { breadcrumbLd } from '../../lib/data';
+
+const ratgeber = (await getCollection('ratgeber')).sort((a, b) => a.data.order - b.data.order);
+const crumbs = [{ name: 'Ratgeber', url: '/ratgeber/' }];
+---
+<BaseLayout
+  title="Ratgeber: Baugutachter, Kosten, Qualifikation & Abnahme"
+  description="Ratgeber rund um Baugutachter und Bausachverständige: Kosten beim Hauskauf, Qualifikation, Neubau-Abnahme, Schimmel, Erbe, Red Flags und regionale Auswahlhilfen."
+  jsonLd={[breadcrumbLd([{ name: 'Startseite', url: '/' }, ...crumbs], Astro.site)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow" style="color:var(--emerald-800)">Wissen</span>
+      <h1>Ratgeber</h1>
+      <p class="lead">{ratgeber.length} Beiträge zur Orientierung: Kosten, Qualifikation, typische Anlässe und regionale Auswahlhilfen. Allgemeine Informationen, keine Rechtsberatung.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        {ratgeber.map((r) => <RatgeberCard id={r.id} title={r.data.title} teaser={r.data.teaser} readingTime={r.data.readingTime} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

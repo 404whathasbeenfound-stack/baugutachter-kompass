@@ -1,0 +1,3 @@
+# Lokaler Prototyp – Indexierung nicht vorgesehen
+User-agent: *
+Disallow: /

@@ -1,0 +1,227 @@
+[
+  {
+    "slug": "hauskauf-check",
+    "name": "Hauskauf-Check / Kaufberatung",
+    "kurz": "Hauskauf-Check",
+    "icon": "kauf",
+    "teaser": "Zustand der Bausubstanz vor dem Kauf einschätzen – mit Ortstermin und verständlicher Einschätzung.",
+    "umfang": "Beim Hauskauf-Check begleitet ein Baugutachter oder eine Bausachverständige die Besichtigung einer Immobilie oder prüft sie in einem eigenen Ortstermin. Ziel ist eine Einschätzung des baulichen Zustands: Welche Mängel sind erkennbar, wo besteht Sanierungsbedarf, und welche Punkte sollten vor dem Kauf genauer geklärt werden? Ein Kauf-Check ist in der Regel keine vollständige technische Untersuchung und ersetzt keine Bauteilöffnungen oder Laboranalysen, sofern diese nicht gesondert vereinbart werden.",
+    "leistungen": [
+      "Ortstermin mit Besichtigung der zugänglichen Bauteile",
+      "Einschätzung erkennbarer Mängel und Auffälligkeiten",
+      "Hinweise auf möglichen Sanierungs- oder Untersuchungsbedarf",
+      "Mündliche Erläuterung vor Ort oder kurzer schriftlicher Bericht",
+      "Einordnung von Unterlagen wie Baubeschreibung, Protokollen oder Energieausweis"
+    ],
+    "checkliste": [
+      "Exposé, Grundrisse und vorhandene Baubeschreibungen vorab anfordern",
+      "Bei Eigentumswohnungen: Teilungserklärung, Protokolle der Eigentümerversammlungen und Wirtschaftsplan einsehen",
+      "Fragen Sie, ob der Gutachter beim Besichtigungstermin dabei sein kann",
+      "Leistungsumfang klären: nur mündliche Einschätzung oder schriftlicher Bericht?",
+      "Honorar, Anfahrt und eventuelle Zusatzkosten vorab schriftlich bestätigen lassen",
+      "Klären, ob Messgeräte (z. B. Feuchtemessung) eingesetzt werden",
+      "Zeitpunkt so wählen, dass vor einer Kaufentscheidung noch Rückfragen möglich sind"
+    ],
+    "fragen": [
+      "Welche Qualifikation haben Sie, und in welchem Sachgebiet?",
+      "Wie läuft der Ortstermin ab, und wie lange dauert er?",
+      "Was ist im Honorar enthalten, was kostet extra?",
+      "Erhalte ich einen schriftlichen Bericht oder nur eine mündliche Einschätzung?"
+    ],
+    "ratgeber": [
+      "was-kostet-ein-baugutachter-beim-hauskauf",
+      "red-flags-gutachtersuche",
+      "baugutachter-koeln-bonn-altbau"
+    ],
+    "faq": [
+      {
+        "q": "Ist ein Hauskauf-Check dasselbe wie ein Verkehrswertgutachten?",
+        "a": "Nein. Der Hauskauf-Check beurteilt den baulichen Zustand. Ein Verkehrswertgutachten ermittelt den Wert einer Immobilie im Sinne von § 194 BauGB. Beides kann sich ergänzen, hat aber unterschiedliche Ziele."
+      },
+      {
+        "q": "Kann ein Kauf-Check verdeckte Mängel sicher ausschließen?",
+        "a": "Nein. Ein Kauf-Check ist in der Regel eine Sichtprüfung zugänglicher Bauteile. Verdeckte Schäden können ohne weitergehende Untersuchungen unentdeckt bleiben."
+      }
+    ]
+  },
+  {
+    "slug": "neubau-abnahme",
+    "name": "Neubau-Abnahme & Baubegleitung",
+    "kurz": "Neubau-Abnahme",
+    "icon": "neubau",
+    "teaser": "Mängel vor der Abnahme erkennen, dokumentieren und die Bauausführung begleiten lassen.",
+    "umfang": "Bei der Neubau-Abnahme prüft ein Bausachverständiger, ob die vereinbarten Leistungen vollständig und fachgerecht erbracht wurden, und dokumentiert erkennbare Mängel. Die baubegleitende Qualitätskontrolle setzt früher an: Hier werden einzelne Bauphasen während der Ausführung besichtigt, sodass Fehler erkannt werden können, bevor sie verdeckt sind. Die Abnahme selbst ist ein rechtlich bedeutsamer Schritt; welche Rechtsfolgen sie hat, hängt vom Vertrag ab (z. B. BGB-Werkvertrag oder VOB/B).",
+    "leistungen": [
+      "Begehung vor oder bei der Abnahme",
+      "Mängelliste mit Fotodokumentation",
+      "Kontrolle einzelner Bauphasen im Rahmen der Baubegleitung",
+      "Prüfung, ob Mängel fachgerecht beseitigt wurden",
+      "Unterstützung bei der Formulierung von Vorbehalten zur Abnahme"
+    ],
+    "checkliste": [
+      "Bauvertrag, Baubeschreibung und Pläne bereitlegen",
+      "Gutachter frühzeitig anfragen – Termine vor Abnahmen sind oft gefragt",
+      "Vor der Abnahme eine eigene Begehung mit dem Gutachter vereinbaren",
+      "Mängel schriftlich festhalten und mit Fotos dokumentieren",
+      "Keine Abnahmeerklärung ohne Prüfung unterschreiben",
+      "Bei Mängeln Vorbehalte ausdrücklich ins Abnahmeprotokoll aufnehmen lassen",
+      "Fristen für die Mängelbeseitigung schriftlich festhalten"
+    ],
+    "fragen": [
+      "Begleiten Sie auch einzelne Bauphasen während der Bauzeit?",
+      "Wie wird die Mängelliste dokumentiert?",
+      "Nehmen Sie an der Abnahme mit dem Bauträger teil?",
+      "Prüfen Sie die Mängelbeseitigung in einem Folgetermin?"
+    ],
+    "ratgeber": [
+      "neubau-abnahme-mit-baugutachter",
+      "oeffentlich-bestellt-vs-freier-baugutachter",
+      "red-flags-gutachtersuche"
+    ],
+    "faq": [
+      {
+        "q": "Warum ist die Abnahme so wichtig?",
+        "a": "Mit der Abnahme ändern sich je nach Vertragslage unter anderem Fragen der Beweislast für Mängel. Deshalb sollten erkennbare Mängel und Vorbehalte vor bzw. bei der Abnahme dokumentiert werden."
+      },
+      {
+        "q": "Was ist baubegleitende Qualitätskontrolle?",
+        "a": "Dabei besichtigt ein Sachverständiger einzelne Bauphasen während der Ausführung, etwa vor dem Schließen von Wänden oder vor Estricharbeiten, und dokumentiert Auffälligkeiten."
+      }
+    ]
+  },
+  {
+    "slug": "schimmel-feuchtigkeit",
+    "name": "Schimmel & Feuchtigkeit",
+    "kurz": "Schimmel & Feuchte",
+    "icon": "feuchte",
+    "teaser": "Ursachen von Feuchte und Schimmel klären, statt nur die sichtbaren Folgen zu beseitigen.",
+    "umfang": "Bei Schimmel und Feuchtigkeit geht es darum, Ursachen zu erkennen: eindringende Feuchte von außen, aufsteigende Feuchte, Rohrleitungsleckagen, Wärmebrücken oder unzureichendes Lüften und Heizen. Ein Bausachverständiger kann Auffälligkeiten dokumentieren, Messungen durchführen und einschätzen, welche weiteren Untersuchungen sinnvoll sind. Für die Beurteilung der gesundheitlichen Seite sind medizinische Fachstellen zuständig.",
+    "leistungen": [
+      "Ortstermin mit Dokumentation der betroffenen Bereiche",
+      "Feuchtemessungen und ggf. Klimamessungen",
+      "Einschätzung möglicher Ursachen",
+      "Hinweise zu sinnvollen weiteren Untersuchungen",
+      "Schriftliche Stellungnahme oder Gutachten"
+    ],
+    "checkliste": [
+      "Betroffene Stellen fotografieren und Veränderungen notieren",
+      "Seit wann tritt das Problem auf, und gibt es jahreszeitliche Unterschiede?",
+      "Gab es Wasserschäden, Rohrbrüche oder Umbauten?",
+      "Bei Mietwohnungen: Vermieter schriftlich informieren und rechtliche Beratung erwägen",
+      "Nicht vorschnell überstreichen – zuerst die Ursache klären",
+      "Fragen, welche Messverfahren eingesetzt werden",
+      "Klären, ob Laboranalysen nötig und im Angebot enthalten sind"
+    ],
+    "fragen": [
+      "Welche Messverfahren setzen Sie ein?",
+      "Erhalte ich eine schriftliche Stellungnahme?",
+      "Können Sie auch die Ursache eingrenzen oder nur den Ist-Zustand dokumentieren?",
+      "Arbeiten Sie mit Laboren zusammen, und entstehen dafür Zusatzkosten?"
+    ],
+    "ratgeber": [
+      "schimmel-feuchter-keller-bausachverstaendiger",
+      "baugutachter-berlin-brandenburg-auswahlhilfe",
+      "red-flags-gutachtersuche"
+    ],
+    "faq": [
+      {
+        "q": "Reicht es, Schimmel einfach zu entfernen?",
+        "a": "In der Regel nicht dauerhaft. Ohne Klärung und Beseitigung der Ursache kann Schimmel erneut auftreten."
+      },
+      {
+        "q": "Wer ist bei Mietwohnungen zuständig?",
+        "a": "Das hängt von der Ursache ab. Mieter sollten den Vermieter schriftlich informieren; bei Streit kann eine rechtliche Beratung sinnvoll sein."
+      }
+    ]
+  },
+  {
+    "slug": "bauschaeden",
+    "name": "Bauschäden & Baumängel",
+    "kurz": "Bauschäden",
+    "icon": "schaden",
+    "teaser": "Risse, Abdichtungsschäden, Ausführungsfehler: Schäden dokumentieren und Ursachen einordnen.",
+    "umfang": "Bauschäden und Baumängel reichen von Rissen über Abdichtungs- und Dachschäden bis zu Ausführungsfehlern nach Umbauten. Ein Gutachten kann den Zustand dokumentieren, Ursachen eingrenzen und Hinweise zur Beseitigung geben. Soll ein Gutachten in einem Rechtsstreit verwendet werden, ist die Frage der Qualifikation und der Beauftragung (privat oder gerichtlich) besonders wichtig.",
+    "leistungen": [
+      "Dokumentation des Schadensbildes mit Fotos",
+      "Eingrenzung möglicher Ursachen, ggf. mit Bauteilöffnungen",
+      "Hinweise zu Sanierungsmöglichkeiten",
+      "Privatgutachten oder Stellungnahme",
+      "In gerichtlichen Verfahren: Tätigkeit als gerichtlich bestellter Sachverständiger (je nach Bestellung)"
+    ],
+    "checkliste": [
+      "Schaden mit Fotos und Datum dokumentieren",
+      "Verträge, Rechnungen und Schriftverkehr mit ausführenden Firmen sammeln",
+      "Bei Mängeln gegenüber Unternehmen: Fristen beachten und rechtliche Beratung erwägen",
+      "Klären, ob ein Privatgutachten oder ein gerichtliches Gutachten benötigt wird",
+      "Fragen, ob Bauteilöffnungen nötig sind und wer diese veranlasst",
+      "Honorar und Leistungsumfang schriftlich vereinbaren",
+      "Prüfen, ob eine öffentliche Bestellung für den Zweck erforderlich ist"
+    ],
+    "fragen": [
+      "Sind Sie für dieses Sachgebiet öffentlich bestellt?",
+      "Welche Untersuchungen sind zur Ursachenklärung nötig?",
+      "Ist das Gutachten für eine gerichtliche Auseinandersetzung geeignet?",
+      "Wie lange dauert die Erstellung?"
+    ],
+    "ratgeber": [
+      "oeffentlich-bestellt-vs-freier-baugutachter",
+      "red-flags-gutachtersuche",
+      "neubau-abnahme-mit-baugutachter"
+    ],
+    "faq": [
+      {
+        "q": "Brauche ich für einen Rechtsstreit einen öffentlich bestellten Sachverständigen?",
+        "a": "Nicht zwingend für ein Privatgutachten. Gerichte bestellen Sachverständige jedoch häufig aus dem Kreis der öffentlich bestellten und vereidigten Sachverständigen. Fragen Sie im Zweifel vorab rechtliche Beratung."
+      },
+      {
+        "q": "Was ist der Unterschied zwischen Mangel und Schaden?",
+        "a": "Vereinfacht gesagt ist ein Mangel eine Abweichung von der vereinbarten oder üblichen Beschaffenheit; ein Schaden ist eine nachteilige Veränderung. Im Einzelfall kann die Abgrenzung rechtlich relevant sein."
+      }
+    ]
+  },
+  {
+    "slug": "verkehrswert-erbe",
+    "name": "Verkehrswertgutachten & Erbe",
+    "kurz": "Verkehrswert & Erbe",
+    "icon": "wert",
+    "teaser": "Wert einer Immobilie nachvollziehbar ermitteln – etwa für Erbauseinandersetzung, Verkauf oder Finanzierung.",
+    "umfang": "Ein Verkehrswertgutachten ermittelt den Verkehrswert (Marktwert) einer Immobilie. Nach § 194 BauGB wird der Verkehrswert durch den Preis bestimmt, der im gewöhnlichen Geschäftsverkehr nach den rechtlichen Gegebenheiten, den tatsächlichen Eigenschaften, der sonstigen Beschaffenheit und der Lage ohne Rücksicht auf ungewöhnliche oder persönliche Verhältnisse zu erzielen wäre. Im Erbfall kann ein Gutachten helfen, eine gemeinsame Bewertungsgrundlage zu schaffen. Ein Kurzgutachten oder eine Werteinschätzung ist weniger umfangreich und für manche Zwecke ausreichend – für andere, etwa gegenüber Finanzbehörden, können besondere Anforderungen gelten.",
+    "leistungen": [
+      "Ortstermin und Besichtigung",
+      "Auswertung von Unterlagen (Grundbuchauszug, Flurkarte, Pläne, Wohnflächenberechnung)",
+      "Ermittlung des Verkehrswerts nach anerkannten Verfahren",
+      "Verkehrswertgutachten oder kürzere Werteinschätzung",
+      "Erläuterung des Ergebnisses"
+    ],
+    "checkliste": [
+      "Zweck des Gutachtens klären (Erbauseinandersetzung, Verkauf, Finanzamt, Gericht)",
+      "Mit Miterben abstimmen, welche Form benötigt wird",
+      "Unterlagen zusammenstellen: Grundbuchauszug, Flurkarte, Baupläne, Wohnflächenberechnung, Mietverträge",
+      "Fragen, welche Qualifikation für den Zweck anerkannt wird",
+      "Leistungsumfang vergleichen: Kurzgutachten oder Verkehrswertgutachten",
+      "Honorar und Bearbeitungsdauer vorab schriftlich klären",
+      "Bei steuerlichen Fragen steuerliche Beratung hinzuziehen"
+    ],
+    "fragen": [
+      "Welche Gutachtenart ist für meinen Zweck geeignet?",
+      "Welche Unterlagen benötigen Sie von mir?",
+      "Sind Sie für Immobilienbewertung öffentlich bestellt oder zertifiziert?",
+      "Wie lange dauert die Erstellung?"
+    ],
+    "ratgeber": [
+      "geerbte-immobilie-bewerten-kurzgutachten-verkehrswert",
+      "oeffentlich-bestellt-vs-freier-baugutachter",
+      "baugutachter-koeln-bonn-altbau"
+    ],
+    "faq": [
+      {
+        "q": "Was ist der Verkehrswert?",
+        "a": "Nach § 194 BauGB ist der Verkehrswert (Marktwert) der Preis, der im gewöhnlichen Geschäftsverkehr nach Lage, Beschaffenheit und rechtlichen Gegebenheiten zu erzielen wäre – ohne Rücksicht auf ungewöhnliche oder persönliche Verhältnisse."
+      },
+      {
+        "q": "Reicht im Erbfall ein Kurzgutachten?",
+        "a": "Das hängt vom Zweck ab. Für eine Einigung unter Miterben kann eine kürzere Einschätzung genügen; für andere Zwecke können bestimmte Anforderungen gelten. Klären Sie den Zweck vor der Beauftragung."
+      }
+    ]
+  }
+]

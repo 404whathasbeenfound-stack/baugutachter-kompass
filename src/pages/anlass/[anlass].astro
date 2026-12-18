@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProfileCard from '../../components/ProfileCard.astro';
+import RatgeberCard from '../../components/RatgeberCard.astro';
+import Faq from '../../components/Faq.astro';
+import { anlaesse, staedte, gutachterByAnlass, breadcrumbLd, faqLd, type Anlass } from '../../lib/data';
+
+export function getStaticPaths() {
+  return anlaesse.map((a) => ({ params: { anlass: a.slug }, props: { anlass: a } }));
+}
+interface Props { anlass: Anlass }
+const { anlass } = Astro.props;
+const profile = gutachterByAnlass(anlass.slug);
+const alleRatgeber = await getCollection('ratgeber');
+const related = anlass.ratgeber.map((id) => alleRatgeber.find((r) => r.id === id)).filter((r) => !!r);
+const crumbs = [{ name: 'Anlässe', url: '/#anlass-title' }, { name: anlass.name, url: `/anlass/${anlass.slug}/` }];
+const ld: unknown[] = [breadcrumbLd([{ name: 'Startseite', url: '/' }, ...crumbs], Astro.site)];
+if (anlass.faq.length) ld.push(faqLd(anlass.faq));
+---
+<BaseLayout
+  title={`${anlass.name}: Ablauf, Checkliste & Gutachter-Musterprofile`}
+  description={`${anlass.name}: Leistungsumfang, Checkliste und Fragen an den Gutachter. Musterprofile aus Berlin, München, Hamburg, Köln und Frankfurt (Prototyp).`}
+  jsonLd={ld}
+>
+  <Breadcrumbs items={crumbs} />
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow" style="color:var(--emerald-800)">Anlass</span>
+      <h1>{anlass.name}</h1>
+      <p class="lead">{anlass.teaser}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container with-aside">
+      <div class="prose">
+        <h2>Worum geht es?</h2>
+        <p>{anlass.umfang}</p>
+        <h2>Typischer Leistungsumfang</h2>
+        <ul>{anlass.leistungen.map((l) => <li>{l}</li>)}</ul>
+        <h2>Checkliste</h2>
+        <ul class="checklist">{anlass.checkliste.map((c) => <li>{c}</li>)}</ul>
+        <Faq faq={anlass.faq} />
+      </div>
+      <aside>
+        <div class="aside-box">
+          <h2>Fragen an den Gutachter</h2>
+          <ul>{anlass.fragen.map((f) => <li>{f}</li>)}</ul>
+        </div>
+        <div class="aside-box">
+          <h2>Kosten orientieren</h2>
+          <p style="font-size:.92rem">Unverbindliche Orientierungsspanne für diesen Anlass im Rechner ermitteln.</p>
+          <a class="btn btn-primary" href={`/kosten-rechner/?anlass=${anlass.slug}`}>Zum Kosten-Rechner</a>
+        </div>
+        <div class="aside-box">
+          <h2>Nach Stadt filtern</h2>
+          <ul>{staedte.map((s) => <li><a href={`/stadt/${s.slug}/?anlass=${anlass.slug}`}>{anlass.kurz} in {s.name}</a></li>)}</ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="ap-title">
+    <div class="container">
+      <div class="section-head"><div><h2 id="ap-title">Musterprofile für „{anlass.kurz}“ in den Pilotstädten</h2><p>{profile.length} Musterprofile aus Berlin, München, Hamburg, Köln und Frankfurt.</p></div></div>
+      <div class="grid grid-3">
+        {profile.map((g) => <ProfileCard g={g} />)}
+      </div>
+      <p class="note note-muster" style="margin-top:1rem"><strong>Musterprofile (Beispieldaten – Prototyp, keine echte Person/Kanzlei).</strong> Die Zuordnung zu Anlässen ist eine Beispielangabe.</p>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section" aria-labelledby="ar-title">
+      <div class="container">
+        <div class="section-head"><div><h2 id="ar-title">Passende Ratgeber</h2></div><a href="/ratgeber/">Alle Ratgeber →</a></div>
+        <div class="grid grid-3">
+          {related.map((r) => <RatgeberCard id={r.id} title={r.data.title} teaser={r.data.teaser} readingTime={r.data.readingTime} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

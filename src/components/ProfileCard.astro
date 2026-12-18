@@ -1,0 +1,23 @@
+---
+import { stadtBySlug, anlassBySlug, qualifikationByKey, profilUrl, MUSTER_LABEL, type Gutachter } from '../lib/data';
+interface Props { g: Gutachter; showStadt?: boolean }
+const { g, showStadt = true } = Astro.props;
+const stadt = stadtBySlug(g.stadt);
+const qual = qualifikationByKey(g.qualifikation);
+---
+<article class="card profile-card" data-profile data-stadt={g.stadt} data-qualifikation={g.qualifikation} data-anlaesse={g.anlaesse.join(' ')}>
+  <span class="badge badge-muster" title={MUSTER_LABEL}>Musterprofil (Beispieldaten)</span>
+  <h3><a href={profilUrl(g.slug)}>{g.name}</a></h3>
+  <div class="badges">
+    <span class={`badge badge-${qual?.badge ?? 'slate'}`}>{qual?.label}</span>
+    {showStadt && stadt && <span class="badge badge-slate">{stadt.name}</span>}
+  </div>
+  <dl>
+    <dt>Sachgebiet</dt><dd>{g.sachgebiet}</dd>
+    <dt>Region</dt><dd>{g.region}</dd>
+  </dl>
+  <div class="badges" aria-label="Anlässe (Musterangabe)">
+    {g.anlaesse.map((a) => <span class="badge badge-slate">{anlassBySlug(a)?.kurz ?? a}</span>)}
+  </div>
+  <div class="card-foot"><a href={profilUrl(g.slug)}>Musterprofil ansehen →</a></div>
+</article>

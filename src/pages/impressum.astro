@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { breadcrumbLd } from '../lib/data';
+const crumbs = [{ name: 'Impressum', url: '/impressum/' }];
+---
+<BaseLayout
+  title="Impressum (Entwurf / Platzhalter)"
+  description="Impressum des lokalen Prototyps – Entwurf und Platzhalter. Die Website ist nicht veröffentlicht."
+  jsonLd={[breadcrumbLd([{ name: 'Startseite', url: '/' }, ...crumbs], Astro.site)]}
+>
+  <Breadcrumbs items={crumbs} />
+  <header class="page-head"><div class="container"><h1>Impressum</h1></div></header>
+  <section class="section">
+    <div class="container prose">
+      <div class="note note-amber"><strong>Entwurf / Platzhalter:</strong> Dieser Prototyp ist nicht veröffentlicht. Vor einem Livegang müssen die Anbieterangaben ergänzt und rechtlich geprüft werden.</div>
+      <h2>Angaben gemäß § 5 DDG (Platzhalter)</h2>
+      <p>
+        [Name / Firma – Platzhalter]<br />
+        [Straße Hausnummer – Platzhalter]<br />
+        [PLZ Ort – Platzhalter]
+      </p>
+      <h2>Kontakt (Platzhalter)</h2>
+      <p>E-Mail: impressum@example.invalid (Muster)<br />Telefon: [Platzhalter]</p>
+      <h2>Verantwortlich für den Inhalt (Platzhalter)</h2>
+      <p>[Name – Platzhalter]</p>
+      <h2>Haftung für Inhalte und Links</h2>
+      <p>Die Inhalte dieses Prototyps dienen der allgemeinen Orientierung. Trotz sorgfältiger Erstellung wird keine Gewähr für Richtigkeit und Vollständigkeit übernommen. Für Inhalte externer Links sind die jeweiligen Anbieter verantwortlich.</p>
+      <h2>Musterdaten</h2>
+      <p>Alle Profile sind Musterprofile (Beispieldaten – Prototyp, keine echte Person/Kanzlei).</p>
+    </div>
+  </section>
+</BaseLayout>
